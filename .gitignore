@@ -1,0 +1,25 @@
+# Sanal ortamlar
+.venv*/
+venv*/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# MLflow kayıtları
+experiments/mlruns/
+experiments/artifacts/
+
+# Model dosyaları
+*.keras
+*.h5
+
+# Ortam dosyaları
+.env
+
+# Loglar
+*.log
+
+# IDE ayarları
+.vscode/
+.idea/

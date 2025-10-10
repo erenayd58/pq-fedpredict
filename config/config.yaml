@@ -1,0 +1,29 @@
+project:
+  seed: 42
+  tracking: mlflow
+  mlflow_uri: "./experiments/mlruns"
+  experiment_name: "sanity-run"
+data:
+  source: "dummy"
+  sampling_hz: 12800
+  window_size: 2048
+  stride: 512
+  channels: ["vibration_x"]
+  label_type: "binary"
+preprocess:
+  bandpass: null
+  scaler: "standard"
+model:
+  type: "cnn_bilstm"
+  cnn_filters: [64, 128]
+  cnn_kernels: [7, 5]
+  pool_sizes: [2, 2]
+  bilstm_units: 128
+  dropout: 0.3
+  task: "classification"
+train:
+  batch_size: 64
+  epochs: 3
+  lr: 0.001
+  early_stopping_patience: 2
+  class_weight: false
