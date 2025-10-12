@@ -1,0 +1,1 @@
+{"schema_ver":"dc/v1.0.0","record_type":"maintenance_log","site_id":"SITE_A","machine_id_mask":"MCH12A","maint_type":"planned","action":"bearing_replacement","start_ts":"2025-10-12T12:00:00.000Z"}

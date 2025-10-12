@@ -225,6 +225,102 @@ Pencere bazlı özellik çıkarımı için (ML boru hattı uyumu):
 
 ---
 
+## CI & Rejects Doğrulama Sistemi (v1.0.0)
+
+### 🎯 Amaç
+
+Toplanan veya paylaşılan her verinin **Data Contract v1.0.0** kurallarına %100 uyumlu olmasını sağlamak.
+CI (Continuous Integration) iş akışı ve yerel doğrulama sistemi, şemaya uymayan her kaydı otomatik olarak tespit eder ve `rejects/` klasörüne kaydeder.
+
+---
+
+
+### 🧠 Doğrulama Mantığı (Özet)
+
+```python
+validate_jsonl("data_samples/v1.0.0/clean/sensor_timeseries_ok.jsonl", expect_fail=False)
+validate_jsonl("data_samples/v1.0.0/clean/event_log_ok.jsonl", expect_fail=False)
+validate_jsonl("data_samples/v1.0.0/clean/maintenance_log_ok.jsonl", expect_fail=False)
+validate_jsonl("data_samples/v1.0.0/dirty/sensor_timeseries_bad.jsonl", expect_fail=True)
+```
+
+**Kurallar:**
+
+* ✅ `clean` veri setleri eksiksiz geçmeli.
+* ❌ `dirty` veri setleri en az bir hata içermeli (reject mekanizmasını test eder).
+* Tüm sonuçlar hem terminal çıktısında hem de `rejects/` klasöründe kayıt altına alınır.
+
+---
+
+### 📄 Örnek Reject Log Çıktısı
+
+**Dosya:** `rejects/sensor_timeseries_bad_1728741299234_L1.json`
+
+```json
+{
+  "file": "data_samples/v1.0.0/dirty/sensor_timeseries_bad.jsonl",
+  "line": 1,
+  "reason": "'fs_hz' is a required property",
+  "record": {
+    "schema_ver": "dc/v1.0.0",
+    "record_type": "sensor_timeseries",
+    "site_id": "SITE_A",
+    "machine_id_mask": "MCH12A",
+    "subsystem": "spindle",
+    "sensor_type": "accel",
+    "unit": "m/s^2",
+    "ts": "2025-10-12T11:15:30.123Z",
+    "seq": 2,
+    "value": 0.72
+  }
+}
+```
+
+Bu örnekte, `fs_hz` alanı eksik olduğu için kayıt otomatik olarak reddedilmiştir.
+
+---
+
+### 🔄 Sürekli Entegrasyon (GitHub Actions)
+
+`.github/workflows/validate.yml`
+
+```yaml
+name: Data Contract Doğrulama
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install jsonschema
+      - name: Toplu Doğrulama Çalıştır
+        run: python validate_batch.py
+```
+
+**Çalışma prensibi:**
+Her commit veya PR sonrasında GitHub otomatik olarak validator betiğini çalıştırır.
+Eğer herhangi bir veri dosyası Data Contract kurallarını ihlal ederse, CI işlemi “fail” durumuna düşer ve hangi dosyada hangi satırda hata olduğu açıkça belirtilir.
+
+---
+
+### ✅ Kazanımlar
+
+* **Veri bütünlüğü garantisi:** Hatalı veya eksik alan içeren kayıtlar eğitim setine dâhil edilmez.
+* **İzlenebilirlik:** Her hata için neden, satır ve kayıt bilgisi loglarda saklanır.
+* **Otomasyon:** Şema değişikliği veya veri formatı hataları CI süreciyle otomatik yakalanır.
+* **Şeffaflık:** Doğrulama logları tüm ekip ve mentorlar tarafından görülebilir; kalite güvencesi belgelidir.
+
+---
+
+### 🧭 Sürüm Takibi
+
+* Bu CI ve doğrulama sistemi şu anda **`dc/v1.0.0`** sürümünü referans alır.
+* Gelecek sürümler (`dc/v1.1.0`, `dc/v2.0.0` vb.) yayınlandığında validator ve CI iş akışı buna göre güncellenecektir.
+
+---
+
 # “Neyin Ne Olduğu” — Öğretici Kısım
 
 **1) Neden Data Contract?**

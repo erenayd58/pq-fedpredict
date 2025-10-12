@@ -1,0 +1,1 @@
+{"schema_ver":"dc/v1.0.0","record_type":"sensor_timeseries","site_id":"SITE_A","machine_id_mask":"MCH12A","subsystem":"spindle","sensor_type":"accel","unit":"m/s^2","fs_hz":12800,"ts":"2025-10-12T11:15:30.123Z","seq":1,"value":0.81}

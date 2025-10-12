@@ -1,0 +1,1 @@
+{"schema_ver":"dc/v1.0.0","record_type":"event_log","site_id":"SITE_A","machine_id_mask":"MCH12A","event_source":"NC","event_code":"ALM_2312","severity":"warn","start_ts":"2025-10-12T11:15:34.000Z"}
