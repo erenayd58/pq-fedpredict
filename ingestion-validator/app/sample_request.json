@@ -1,0 +1,7 @@
+{
+  "schema": "v1.0.0/sensor_reading.json",
+  "data": [
+    {"device_id":"MOTOR_01","ts":"2025-10-12T12:00:00Z","axis":"x","value":0.12},
+    {"device_id":"","ts":"2025-10-12T12:00:01Z","axis":"q","value":"nan"}
+  ]
+}

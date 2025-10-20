@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/arifc/Documents/fl_ws/pq-fedpredict/mlruns/495132222541004829/2405cba117c049cb9895b075975af15f/artifacts
+end_time: 1760731803866
+entry_point_name: ''
+experiment_id: '495132222541004829'
+lifecycle_stage: active
+run_id: 2405cba117c049cb9895b075975af15f
+run_name: popular-whale-378
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760731792446
+status: 3
+tags: []
+user_id: arifc

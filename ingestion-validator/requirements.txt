@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+jsonschema==4.23.0
+pydantic
+python-dotenv
+requests

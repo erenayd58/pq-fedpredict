@@ -1,0 +1,52 @@
+# ✅ ÇALIŞAN SÜRÜM (doğrulanmış)
+# version kaldırıldı, Compose v2 kullanıyoruz.
+
+networks:
+  pqfed_net:
+
+services:
+  validator:
+    build: .
+    container_name: ingestion-validator
+    env_file:
+      - .env
+    working_dir: /app
+    command: ["python", "-m", "app.main"]
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mlflow
+    networks:
+      - pqfed_net
+
+  dummy-publisher:
+    build: .
+    container_name: ingestion-dummy-publisher
+    env_file:
+      - .env
+    working_dir: /app
+    command: ["python", "publisher.py"]
+    volumes:
+      - .:/app
+    depends_on:
+      - validator
+    networks:
+      - pqfed_net
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.15.0
+    container_name: ingestion-mlflow
+    command: >
+      mlflow server
+      --backend-store-uri sqlite:///mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlflow/artifacts
+    networks:
+      - pqfed_net

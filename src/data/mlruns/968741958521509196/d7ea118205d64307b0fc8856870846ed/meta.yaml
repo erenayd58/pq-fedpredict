@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/arifc/Documents/fl_ws/pq-fedpredict/src/data/mlruns/968741958521509196/d7ea118205d64307b0fc8856870846ed/artifacts
+end_time: 1760392205087
+entry_point_name: ''
+experiment_id: '968741958521509196'
+lifecycle_stage: active
+run_id: d7ea118205d64307b0fc8856870846ed
+run_name: lyrical-gull-361
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1760392197454
+status: 3
+tags: []
+user_id: arifc

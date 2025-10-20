@@ -1,0 +1,7 @@
+# Reject files (contains potentially sensitive data)
+rejects/*.jsonl
+rejects/*.json
+!rejects/.gitkeep
+
+# Logs
+*.log

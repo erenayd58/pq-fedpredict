@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/arifc/Documents/fl_ws/pq-fedpredict/src/data/mlruns/968741958521509196/models/m-0daddaf0a38c44f09b4df4a289fe2cb6/artifacts
+creation_timestamp: 1760393278513
+experiment_id: '968741958521509196'
+last_updated_timestamp: 1760393283219
+model_id: m-0daddaf0a38c44f09b4df4a289fe2cb6
+model_type: null
+name: model
+source_run_id: dc9c1c5c19dd41a9b3d2cc78c447d3d7
+status: 2
+status_message: null
