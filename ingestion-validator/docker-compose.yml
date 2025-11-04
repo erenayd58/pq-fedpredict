@@ -50,3 +50,54 @@ services:
       - ./mlruns:/mlflow/artifacts
     networks:
       - pqfed_net
+
+  fl-server:
+    build: ./fl
+    command: ["python","-m","fl.server"]
+    environment:
+      - MLFLOW_TRACKING_URI=http://ingestion-mlflow:5000
+      - MLFLOW_EXPERIMENT=fl_poc
+      - ROUNDS=3
+      - NUM_CLIENTS=3
+      - N_FEATURES=20
+      - N_CLASSES=2
+    depends_on:
+      - ingestion-mlflow
+    ports:
+      - "8080:8080"
+
+  fl-client-1:
+    build: ./fl
+    command: ["python","-m","fl.client"]
+    environment:
+      - SERVER_ADDR=fl-server:8080
+      - CLIENT_ID=0
+      - NUM_CLIENTS=3
+      - DIRICHLET_ALPHA=0.5
+      - LOCAL_EPOCHS=1
+      - LR=0.01
+    depends_on: [fl-server]
+
+  fl-client-2:
+    build: ./fl
+    command: ["python","-m","fl.client"]
+    environment:
+      - SERVER_ADDR=fl-server:8080
+      - CLIENT_ID=1
+      - NUM_CLIENTS=3
+      - DIRICHLET_ALPHA=0.5
+      - LOCAL_EPOCHS=1
+      - LR=0.01
+    depends_on: [fl-server]
+
+  fl-client-3:
+    build: ./fl
+    command: ["python","-m","fl.client"]
+    environment:
+      - SERVER_ADDR=fl-server:8080
+      - CLIENT_ID=2
+      - NUM_CLIENTS=3
+      - DIRICHLET_ALPHA=0.5
+      - LOCAL_EPOCHS=1
+      - LR=0.01
+    depends_on: [fl-server]

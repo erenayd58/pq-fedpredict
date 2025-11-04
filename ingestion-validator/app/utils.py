@@ -10,8 +10,12 @@ def load_schema(schema_rel_path: str) -> dict:
     Verilen şema dosyasını .env’de tanımlanan SCHEMA_PATH’e göre yükler.
     Örnek: v1.0.0/sensor_reading.json
     """
-    schema_root = Path(settings.SCHEMA_PATH)
-    schema_file = schema_root / schema_rel_path
+    base_path = Path(__file__).parent / "schemas"
+
+    if schema_rel_path.startswith("v1.0.0/"):
+        schema_file = base_path / schema_rel_path
+    else:
+        schema_file = base_path / "v1.0.0" / schema_rel_path
 
     if not schema_file.exists():
         raise FileNotFoundError(f"Schema not found: {schema_file}")

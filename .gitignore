@@ -1,25 +1,87 @@
-# Sanal ortamlar
+# =========================================================
+# 🧠 CipperNova - PQ-FedPredict Project
+# Genel .gitignore dosyası
+# =========================================================
+
+
+# 🧩 1. Sanal ortamlar
+# Python venv veya poetry virtualenv klasörleri
 .venv*/
 venv*/
 
-# Python cache
+
+# ⚙️ 2. Python cache ve derleme çıktıları
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+build/
+dist/
+*.egg-info/
 
-# MLflow kayıtları
+
+# 📊 3. MLflow kayıtları ve artefaktlar
+# (tüm deney sonuçları otomatik olarak burada saklanıyor)
+mlruns/
+rejects/
+artifacts/
 experiments/mlruns/
 experiments/artifacts/
 
-# Model dosyaları
-*.keras
+
+# 🤖 4. Geçici veri ve test örnekleri
+# (örnek JSONL batch dosyaları, geçici validator çıktıları vb.)
+*.jsonl
+*.tmp
+*.pkl
+*.csv
+*.dat
+
+
+# 🧠 5. Model dosyaları
 *.h5
+*.keras
+*.pt
+*.onnx
+*.joblib
 
-# Ortam dosyaları
+
+# 🔐 6. Ortam (environment) dosyaları
 .env
+.env.*
+*.env
 
-# Loglar
+
+# 🪵 7. Log dosyaları
 *.log
+*.out
+*.err
+log_ciktisi.txt
 
-# IDE ayarları
+
+# 🧱 8. IDE ve editör konfigürasyonları
 .vscode/
 .idea/
+.spyproject/
+__MACOSX/
+
+
+# 🧰 9. Docker / Compose ara çıktıları
+docker-compose.override.yml
+*.pid
+*.sock
+
+
+# 🧪 10. Test artefaktları
+htmlcov/
+.coverage
+.tox/
+nosetests.xml
+coverage.xml
+
+
+# =========================================================
+# Son: Git, yalnızca kaynak kod ve konfigürasyon dosyalarını
+# takip eder; geçici, model, ortam veya deney çıktıları hariç.
+# =========================================================
