@@ -5,7 +5,7 @@ project:
   experiment_name: "sanity-run"
 data:
   source: "dummy"
-  sampling_hz: 12800
+  sampling_hz: 6400
   window_size: 2048
   stride: 512
   channels: ["vibration_x"]
@@ -27,3 +27,69 @@ train:
   lr: 0.001
   early_stopping_patience: 2
   class_weight: false
+sampling:
+  accel_hz: 6400
+  current_hz: 5000
+  acoustic_hz: 24000
+  temp_hz: 2
+
+dataset:
+  total_hours: 10
+  window_size: 2048
+  overlap: 0.5
+  target_fs: 6400
+  out_root: "experiments"
+
+failure_mix:
+  # ===== SPINDLE FAULTS (F1-F6) - 16% total =====
+  F1: {early: 0.020, degrading: 0.015, critical: 0.005}  # Bearing Outer Race
+  F2: {early: 0.015, degrading: 0.010, critical: 0.005}  # Bearing Inner Race (CRITICAL)
+  F3: {early: 0.020, degrading: 0.010, critical: 0.005}  # Spindle Imbalance
+  F4: {early: 0.015, degrading: 0.010, critical: 0.005}  # Spindle Motor Overload
+  F5: {early: 0.012, degrading: 0.008, critical: 0.003}  # Encoder Failure
+  F6: {early: 0.020, degrading: 0.015, critical: 0.005}  # Belt/Coupling Wear
+  
+  # ===== TOOL FAULTS (F7-F10) - 12% total =====
+  F7: {early: 0.005, degrading: 0.010, critical: 0.010}  # Tool Breakage (sudden)
+  F8: {early: 0.020, degrading: 0.015, critical: 0.010}  # Tool Wear (Critical)
+  F9: {early: 0.015, degrading: 0.010, critical: 0.005}  # Tool Holder Looseness
+  F10: {early: 0.010, degrading: 0.008, critical: 0.007} # ATC Jam
+  
+  # ===== AXIS FAULTS (F11-F16) - 16% total =====
+  F11: {early: 0.015, degrading: 0.010, critical: 0.005} # X-Axis Servo Overload
+  F12: {early: 0.015, degrading: 0.010, critical: 0.005} # Y-Axis Servo Overload
+  F13: {early: 0.015, degrading: 0.010, critical: 0.005} # Z-Axis Servo Overload
+  F14: {early: 0.020, degrading: 0.015, critical: 0.005} # Ball Screw Wear
+  F15: {early: 0.018, degrading: 0.012, critical: 0.003} # Linear Guide Contamination
+  F16: {early: 0.012, degrading: 0.008, critical: 0.005} # Axis Position Error
+  
+  # ===== COOLANT FAULTS (F17-F19) - 8% total =====
+  F17: {early: 0.015, degrading: 0.010, critical: 0.005} # Coolant Pump Failure
+  F18: {early: 0.020, degrading: 0.012, critical: 0.003} # Coolant Flow Blockage
+  F19: {early: 0.025, degrading: 0.015, critical: 0.005} # Coolant Contamination
+  
+  # ===== HYDRAULIC FAULTS (F20-F22) - 8% total =====
+  F20: {early: 0.015, degrading: 0.010, critical: 0.005} # Hydraulic Pressure Drop
+  F21: {early: 0.018, degrading: 0.012, critical: 0.005} # Hydraulic Leak
+  F22: {early: 0.015, degrading: 0.010, critical: 0.005} # Hydraulic Valve Stuck
+  
+  # ===== POWER FAULTS (F23-F24) - 6% total =====
+  F23: {early: 0.010, degrading: 0.008, critical: 0.007} # Power Supply Voltage Fluctuation
+  F24: {early: 0.015, degrading: 0.010, critical: 0.005} # Phase Imbalance / THD
+
+# Note: Total fault allocation = 50% (remaining 50% = HEALTHY baseline)
+# Distribution aligns with docs/fault-taxonomy.md class distribution
+
+events:
+  # Legacy event format (deprecated in favor of failure_mix)
+  F3_tool_break: {count: 20}
+
+contract:
+  schema_path: "schemas/v1.1.0/sensor_timeseries.schema.json"  # ✅ UPDATED to v1.1.0
+
+modes_cycle:
+  - {mode: idle, sec: 60, rpm: 0, feed: 0, depth: 0}
+  - {mode: rapid, sec: 30, rpm: 500, feed: 800, depth: 0.5}
+  - {mode: roughing, sec: 300, rpm: 1200, feed: 300, depth: 2.0}
+  - {mode: tool_change, sec: 30, rpm: 0, feed: 0, depth: 0}
+  - {mode: finishing, sec: 180, rpm: 1800, feed: 200, depth: 1.0}

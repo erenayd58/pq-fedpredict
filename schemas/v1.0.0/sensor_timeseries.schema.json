@@ -28,7 +28,12 @@
         "range": {"type": "string"},
         "resolution_bits": {"type": "integer", "minimum": 8},
         "calibration_rev": {"type": "string"},
-        "firmware_rev": {"type": "string"}
+        "firmware_rev": {"type": "string"},
+        "load": {"type": "number"},
+        "rpm": {"type": "number"},
+        "time_since_failure": {"type": "number"},
+        "operating_mode": {"type": "string"},
+        "label_hint": {"type": "string"}
       },
       "additionalProperties": false
     }

@@ -12,3 +12,6 @@ isort==5.13.2
 flake8==7.0.0
 pytest==8.1.1
 protobuf<5
+pyarrow>=22.0.0  # Required for Parquet support in RUL pipeline
+torch>=2.0.0  # Required for multi-task dataloader
+pyyaml>=6.0  # Required for config loading

@@ -6,13 +6,28 @@ venv*/
 __pycache__/
 *.pyc
 
+# Test cache / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
 # MLflow kayıtları
 experiments/mlruns/
 experiments/artifacts/
 
+# Deney ve geçici veri (scriptlerle tekrar üretilebilir)
+experiments/
+!experiments/README.md
+rejects/
+!rejects/README.md
+tmp_check_labels/
+test_24fault/
+src/scratch/
+
 # Model dosyaları
 *.keras
 *.h5
+*.pkl
 
 # Ortam dosyaları
 .env

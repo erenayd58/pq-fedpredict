@@ -1,23 +1,29 @@
 ---
-title: PQ-FedPredict Data Contract v1.0.0
-version: 1.0.0
+title: PQ-FedPredict Data Contract v1.1.0
+version: 1.1.0
 status: draft
 author: Eren Aydemir
-last_updated: 2025-10-12
+last_updated: 2025-11-29
+changelog: |
+  v1.1.0 (2025-11-29):
+    - 24 arıza türü desteği (F1-F24)
+    - Hierarchical labeling (subsystem + fault)
+    - Ek alanlar: operating_mode, spindle_rpm, axis_id, process_id
+    - event_group, failure_mode_code, subsystem_label
 ---
 
-# Data Contract v1.0.0 — Taslak
+# Data Contract v1.1.0 — 24 Arıza Türü Desteği
 
 ## 1) Kapsam ve Kayıt Türleri
 
-* Kapsam: CNC tezgâhları için sensör zaman serileri + olay/alarm logları + bakım kayıtları + makine meta verisi. Amaç: veri gizliliğini koruyarak arıza öngörüsü (PdM) eğitim/validasyon akışını standardize etmek. (FL/Edge ve güvenlik iskeletiyle uyumlu.) 
+* Kapsam: CNC tezgâhları için sensör zaman serileri + olay/alarm logları + bakım kayıtları + makine meta verisi. Amaç: **24 arıza türünü sistematik yönetmek** ve veri gizliliğini koruyarak arıza öngörüsü (PdM) eğitim/validasyon akışını standardize etmek. (FL/Edge ve güvenlik iskeletiyle uyumlu.) 
 * Kayıt türleri:
 
   1. `sensor_timeseries` (ham akış veya pencere bazlı özet),
   2. `event_log` (alarm/NC/MCM olayları),
   3. `maintenance_log` (bakım/onarım),
   4. `machine_metadata` (sabit bilgiler).
-* Şema versiyonu etiketi: `dc/v1.0.0` (semver; geriye uyum kırıldığında `v2`). 
+* Şema versiyonu etiketi: `dc/v1.1.0` (semver; v1.0.0'dan geriye uyumlu). 
 
 ## 2) Genel Kurallar
 
@@ -27,20 +33,20 @@ last_updated: 2025-10-12
 * **Aktarım**: MQTT/OPC-UA yayın konvansiyonu + SFTP/VPN batch. RBAC + TLS; prod’da TLS on, dev’de TLS off profili.  
 * **Kabul**: Dummy ve gerçek örnekler **%100 schema-valid**, invalid kayıtlar gerekçesiyle `rejects/` klasörüne. 
 
-## 3) JSON Schema (çekirdek alanlar) — sensor_timeseries
+## 3) JSON Schema (çekirdek alanlar) — sensor_timeseries v1.1.0
 
-Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile toplanan satır-kayıtlar için geçerli çekirdek alanları tanımlar. (Arif’in validator servisi bunu temel alır; Protobuf eşleniği opsiyonel.) 
+Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile toplanan satır-kayıtlar için geçerli çekirdek alanları tanımlar. **v1.1.0'da 24 arıza yönetimi için yeni alanlar eklendi.**
 
 ```json
 {
-  "$id": "https://pqfed.local/dc/v1.0.0/sensor_timeseries.schema.json",
+  "$id": "https://pqfed.local/dc/v1.1.0/sensor_timeseries.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PQ-FedPredict Sensor Timeseries v1.0.0",
+  "title": "PQ-FedPredict Sensor Timeseries v1.1.0",
   "type": "object",
   "required": ["schema_ver","record_type","site_id","machine_id_mask","subsystem",
                "sensor_type","unit","fs_hz","ts","seq","value"],
   "properties": {
-    "schema_ver": {"const": "dc/v1.0.0"},
+    "schema_ver": {"const": "dc/v1.1.0"},
     "record_type": {"const": "sensor_timeseries"},
     "site_id": {"type": "string", "minLength": 1},
     "machine_id_mask": {"type": "string", "pattern": "^[A-Z0-9]{6,12}$"},
@@ -56,13 +62,52 @@ Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile topla
     "qos_flag": {"type": "integer", "minimum": 0, "maximum": 2}, 
     "quality": {"type": "string", "enum": ["good","uncertain","bad"]},
     "window_id": {"type": "string"},
+    
+    // ✅ YENİ (v1.1.0): 24 Arıza Yönetimi için Ek Alanlar
+    "operating_mode": {
+      "type": "string",
+      "enum": ["idle", "cutting", "rapid", "finishing", "tool_change"],
+      "description": "Makine çalışma modu (spindle/tool arızaları için kritik)"
+    },
+    "spindle_rpm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24000,
+      "description": "Anlık spindle hızı (bearing fault freq hesabı için)"
+    },
+    "axis_id": {
+      "type": "string",
+      "enum": ["X", "Y", "Z", "A", "B", "C", "spindle"],
+      "description": "Hangi eksen (axis arızalarını ayırmak için)"
+    },
+    "process_id": {
+      "type": "string",
+      "description": "İşlenen parça tipi veya NC program no (opsiyonel)"
+    },
+    
     "meta": {
       "type": "object",
       "properties": {
         "range": {"type": "string"},
         "resolution_bits": {"type": "integer", "minimum": 8},
         "calibration_rev": {"type": "string"},
-        "firmware_rev": {"type": "string"}
+        "firmware_rev": {"type": "string"},
+        "load": {"type": "number"},
+        "rpm": {"type": "number"},
+        "time_since_failure": {"type": "number"},
+        "operating_mode": {"type": "string"},
+        "label_hint": {"type": "string"},
+        
+        // ✅ YENİ: Hierarchical labeling
+        "subsystem_label": {
+          "type": "string",
+          "enum": ["SPINDLE", "TOOL", "AXIS", "COOLANT", "HYDRAULIC", "POWER"]
+        },
+        "fault_label": {
+          "type": "string",
+          "pattern": "^(F([1-9]|1[0-9]|2[0-4])|HEALTHY)$",
+          "description": "F1-F24 arıza kodu veya HEALTHY"
+        }
       },
       "additionalProperties": false
     }
@@ -79,17 +124,17 @@ Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile topla
 * `acoustic` için **fs**: 24–48 kHz (PoC), **unit**: `Pa` veya `au`.
   Bu aralıklar Tarık’ın S1 adaylarıyla uyumludur ve PdM literatürüyle makul örnekleme bölgelerini örtüşür.  
 
-## 4) JSON Schema — event_log (Alarm/NC/MCM)
+## 4) JSON Schema — event_log v1.1.0 (Alarm/NC/MCM)
 
 ```json
 {
-  "$id": "https://pqfed.local/dc/v1.0.0/event_log.schema.json",
+  "$id": "https://pqfed.local/dc/v1.1.0/event_log.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PQ-FedPredict Event Log v1.0.0",
+  "title": "PQ-FedPredict Event Log v1.1.0",
   "type": "object",
   "required": ["schema_ver","record_type","site_id","machine_id_mask","event_source","event_code","severity","start_ts"],
   "properties": {
-    "schema_ver": {"const": "dc/v1.0.0"},
+    "schema_ver": {"const": "dc/v1.1.0"},
     "record_type": {"const": "event_log"},
     "site_id": {"type":"string"},
     "machine_id_mask": {"type":"string","pattern":"^[A-Z0-9]{6,12}$"},
@@ -99,7 +144,24 @@ Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile topla
     "message": {"type":"string"},
     "start_ts": {"type":"string","format":"date-time"},
     "end_ts": {"type":"string","format":"date-time"},
-    "linked_window_ids": {"type":"array","items":{"type":"string"}}
+    "linked_window_ids": {"type":"array","items":{"type":"string"}},
+    
+    // ✅ YENİ (v1.1.0): 24 Arıza Taxonomy Desteği
+    "event_group": {
+      "type": "string",
+      "enum": ["SPINDLE", "AXIS", "TOOL", "COOLANT", "HYDRAULIC", "POWER", "GENERAL"],
+      "description": "Olayın hangi subsystem grubuna ait olduğu"
+    },
+    "failure_mode_code": {
+      "type": "string",
+      "pattern": "^(F([1-9]|1[0-9]|2[0-4])|HEALTHY)$",
+      "description": "F1-F24 failure taxonomy ile uyumlu kod"
+    },
+    "subsystem_label": {
+      "type": "string",
+      "enum": ["SPINDLE", "TOOL", "AXIS", "COOLANT", "HYDRAULIC", "POWER"],
+      "description": "Hierarchical labeling için subsystem seviyesi"
+    }
   },
   "additionalProperties": false
 }
@@ -107,17 +169,17 @@ Aşağıdaki JSON Schema, hem MQTT/OPC-UA mesaj gövdeleri hem de SFTP ile topla
 
 Bu kayıtlar, etiketleme/ground-truth eşleştirmesi için sensör pencereleriyle ilişkilendirilir. (Sprint-1 hedeflerinden biri.) 
 
-## 5) JSON Schema — maintenance_log
+## 5) JSON Schema — maintenance_log v1.1.0
 
 ```json
 {
-  "$id": "https://pqfed.local/dc/v1.0.0/maintenance_log.schema.json",
+  "$id": "https://pqfed.local/dc/v1.1.0/maintenance_log.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "PQ-FedPredict Maintenance Log v1.0.0",
+  "title": "PQ-FedPredict Maintenance Log v1.1.0",
   "type": "object",
   "required": ["schema_ver","record_type","site_id","machine_id_mask","maint_type","action","start_ts"],
   "properties": {
-    "schema_ver": {"const":"dc/v1.0.0"},
+    "schema_ver": {"const":"dc/v1.1.0"},
     "record_type": {"const":"maintenance_log"},
     "site_id": {"type":"string"},
     "machine_id_mask": {"type":"string"},
@@ -126,7 +188,23 @@ Bu kayıtlar, etiketleme/ground-truth eşleştirmesi için sensör pencereleriyl
     "part_code": {"type":"string"},
     "result": {"type":"string","enum":["success","partial","failed"]},
     "start_ts": {"type":"string","format":"date-time"},
-    "end_ts": {"type":"string","format":"date-time"}
+    "end_ts": {"type":"string","format":"date-time"},
+    
+    // ✅ YENİ (v1.1.0): Root Cause ve Subsystem Bilgisi
+    "affected_subsystem": {
+      "type": "string",
+      "enum": ["spindle", "axis", "coolant", "hydraulic", "electric", "pneumatic"],
+      "description": "Bakımın hangi subsystem'i etkilediği"
+    },
+    "root_cause": {
+      "type": "string",
+      "description": "Bakım mühendisi tarafından belirlenen kök neden (opsiyonel)"
+    },
+    "failure_mode_confirmed": {
+      "type": "string",
+      "pattern": "^F([1-9]|1[0-9]|2[0-4])$",
+      "description": "Bakım sonrası onaylanmış arıza kodu (F1-F24)"
+    }
   },
   "additionalProperties": false
 }
@@ -316,8 +394,17 @@ Eğer herhangi bir veri dosyası Data Contract kurallarını ihlal ederse, CI i�
 
 ### 🧭 Sürüm Takibi
 
-* Bu CI ve doğrulama sistemi şu anda **`dc/v1.0.0`** sürümünü referans alır.
-* Gelecek sürümler (`dc/v1.1.0`, `dc/v2.0.0` vb.) yayınlandığında validator ve CI iş akışı buna göre güncellenecektir.
+* **Mevcut versiyon: `dc/v1.1.0`** (24 arıza desteği ile güncellenmiş)
+* **Önceki versiyon: `dc/v1.0.0`** (6 arıza, geriye uyumlu)
+* Validator otomatik olarak her iki versiyonu da destekler.
+* Migration script: `scripts/migrate_v1_0_to_v1_1.py`
+
+**v1.1.0 Değişiklikleri:**
+- ✅ 24 arıza türü taxonomy (F1-F24)
+- ✅ Hierarchical labeling (subsystem + fault)
+- ✅ `sensor_timeseries`: operating_mode, spindle_rpm, axis_id, process_id
+- ✅ `event_log`: event_group, failure_mode_code, subsystem_label
+- ✅ `maintenance_log`: affected_subsystem, root_cause, failure_mode_confirmed
 
 ---
 

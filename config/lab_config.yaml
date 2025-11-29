@@ -1,0 +1,12 @@
+window_size: 2048
+stride: 1024
+fs_hz: 6400
+channels: ["accel_x", "accel_y", "accel_z", "current", "temp", "acoustic"]
+jitter_tolerance_ms: 50.0
+reject_on_jitter: true
+resample_strategy:
+  accel: linear
+  acoustic: linear
+  current: linear
+  temp: zoh
+  default: linear

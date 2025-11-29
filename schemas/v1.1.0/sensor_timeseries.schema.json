@@ -1,0 +1,77 @@
+{
+  "$id": "https://raw.githubusercontent.com/erenayd58/pq-fedpredict/master/schemas/v1.1.0/sensor_timeseries.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PQ-FedPredict Sensor Timeseries v1.1.0",
+  "description": "Extended schema with 24-fault support and hierarchical labeling",
+  "type": "object",
+  "required": ["schema_ver","record_type","site_id","machine_id_mask","subsystem",
+               "sensor_type","unit","fs_hz","ts","seq","value"],
+  "properties": {
+    "schema_ver": {"const": "dc/v1.1.0"},
+    "record_type": {"const": "sensor_timeseries"},
+    "site_id": {"type": "string", "minLength": 1},
+    "machine_id_mask": {"type": "string", "pattern": "^[A-Z0-9]{6,12}$"},
+    "subsystem": {"type": "string", "enum": ["spindle","axisX","axisY","axisZ","hydraulic","coolant"]},
+    "sensor_type": {"type": "string", "enum": ["accel","current","temp","acoustic"]},
+    "channel": {"type": "string"},
+    "unit": {"type": "string"}, 
+    "fs_hz": {"type": "number", "exclusiveMinimum": 0},
+    "ts": {"type": "string", "format": "date-time"},
+    "ts_rel_ms": {"type": "integer", "minimum": 0},
+    "seq": {"type": "integer", "minimum": 0}, 
+    "value": {"type": "number"},
+    "qos_flag": {"type": "integer", "minimum": 0, "maximum": 2}, 
+    "quality": {"type": "string", "enum": ["good","uncertain","bad"]},
+    "window_id": {"type": "string"},
+    
+    "operating_mode": {
+      "type": "string",
+      "enum": ["idle", "cutting", "rapid", "finishing", "tool_change"],
+      "description": "Machine operating mode (critical for spindle/tool faults)"
+    },
+    "spindle_rpm": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 24000,
+      "description": "Instantaneous spindle speed (for bearing fault frequency calculation)"
+    },
+    "axis_id": {
+      "type": "string",
+      "enum": ["X", "Y", "Z", "A", "B", "C", "spindle"],
+      "description": "Axis identifier (to separate axis-specific faults F11-F16)"
+    },
+    "process_id": {
+      "type": "string",
+      "description": "Part type or NC program number (optional)"
+    },
+    
+    "meta": {
+      "type": "object",
+      "properties": {
+        "range": {"type": "string"},
+        "resolution_bits": {"type": "integer", "minimum": 8},
+        "calibration_rev": {"type": "string"},
+        "firmware_rev": {"type": "string"},
+        "load": {"type": "number"},
+        "rpm": {"type": "number"},
+        "time_since_failure": {"type": "number"},
+        "operating_mode": {"type": "string"},
+        "label_hint": {"type": "string"},
+        
+        "subsystem_label": {
+          "type": "string",
+          "enum": ["SPINDLE", "TOOL", "AXIS", "COOLANT", "HYDRAULIC", "POWER"],
+          "description": "Hierarchical labeling - subsystem level"
+        },
+        "fault_label": {
+          "type": "string",
+          "pattern": "^(F([1-9]|1[0-9]|2[0-4])|HEALTHY)$",
+          "description": "Fault code F1-F24 or HEALTHY"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
+

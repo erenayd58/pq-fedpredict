@@ -1,0 +1,47 @@
+{
+  "$id": "https://raw.githubusercontent.com/erenayd58/pq-fedpredict/master/schemas/v1.2.0/event_log.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PQ-FedPredict Event Log v1.2.0",
+  "description": "Extended with RUL-compatible failure event tracking",
+  "type": "object",
+  "required": ["schema_ver","record_type","site_id","machine_id_mask","event_source","event_code","severity","start_ts"],
+  "properties": {
+    "schema_ver": {"const": "dc/v1.2.0"},
+    "record_type": {"const": "event_log"},
+    "site_id": {"type":"string"},
+    "machine_id_mask": {"type":"string","pattern":"^[A-Z0-9]{6,12}$"},
+    "event_source": {"type":"string","enum":["NC","PLC","SCADA","MCM","OPCUA"]},
+    "event_code": {"type":"string"},
+    "severity": {"type":"string","enum":["info","warn","error","critical"]},
+    "message": {"type":"string"},
+    "start_ts": {"type":"string","format":"date-time"},
+    "end_ts": {"type":"string","format":"date-time"},
+    "linked_window_ids": {"type":"array","items":{"type":"string"}},
+    
+    "event_group": {
+      "type": "string",
+      "enum": ["SPINDLE", "AXIS", "TOOL", "COOLANT", "HYDRAULIC", "POWER", "GENERAL"],
+      "description": "Event subsystem group"
+    },
+    "failure_mode_code": {
+      "type": "string",
+      "pattern": "^(F([1-9]|1[0-9]|2[0-4])|HEALTHY)$",
+      "description": "Failure taxonomy code F1-F24 compatible"
+    },
+    "subsystem_label": {
+      "type": "string",
+      "enum": ["SPINDLE", "TOOL", "AXIS", "COOLANT", "HYDRAULIC", "POWER"],
+      "description": "Hierarchical labeling - subsystem level"
+    },
+    "is_failure_event": {
+      "type": "boolean",
+      "description": "True if this event represents an unplanned downtime or component failure (RUL-ready)"
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Associated run ID for RUL trajectory tracking"
+    }
+  },
+  "additionalProperties": false
+}
+
