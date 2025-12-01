@@ -1,0 +1,202 @@
+# Advanced CNN-BiLSTM v2 Model Configuration
+# PQ-FedPredict - Industrial CNC Predictive Maintenance
+
+project:
+  name: "pq-fedpredict-v2"
+  version: "2.0.0"
+  seed: 42
+  tracking: "mlflow"
+  mlflow_uri: "./experiments/mlruns"
+  experiment_name: "cnn-bilstm-v2-multitask"
+
+# Data Configuration
+data:
+  source: "experiments/50h_dataset"  # Path to processed dataset
+  sampling_hz: 6400
+  window_size: 2048
+  stride: 1024  # 50% overlap
+  channels:
+    - "vibration_x"
+    - "vibration_y"
+    - "vibration_z"
+    - "acoustic"
+    - "current_L1"
+    - "current_L2"
+    - "current_L3"
+    - "spindle_speed"
+    - "feed_rate"
+    - "spindle_temp"
+    - "coolant_temp"
+    - "coolant_pressure"
+    - "spindle_load"
+  n_channels: 13
+  n_classes: 25  # 24 failure modes + 1 healthy
+
+# Preprocessing Configuration
+preprocess:
+  scaler: "standard"  # standard, minmax, robust
+  bandpass: null  # Optional bandpass filter [low_hz, high_hz]
+  normalize: true
+  remove_dc: true
+
+# Model Architecture Configuration
+model:
+  type: "cnn_bilstm_v2"
+  
+  # CNN Configuration
+  cnn_filters: [64, 128, 256]  # Number of filters per CNN layer
+  cnn_kernels: [7, 5, 3]  # Kernel sizes
+  pool_sizes: [2, 2, 2]  # Max pooling sizes
+  use_residual: true  # Use residual connections in CNN blocks
+  
+  # BiLSTM Configuration
+  bilstm_units: 128  # Number of BiLSTM units (per direction)
+  
+  # Attention Configuration
+  use_attention: true  # Enable temporal attention mechanism
+  attention_units: 128  # Attention layer dimensionality
+  
+  # Dense Layers Configuration
+  dense_units: [256, 128]  # Units in shared dense layers
+  
+  # Regularization
+  dropout: 0.3  # Dropout rate
+  batch_norm: true  # Use batch normalization
+  l2_reg: 0.0001  # L2 regularization strength
+  
+  # Multi-task Learning
+  multi_task: true  # Enable multi-task learning (classification + RUL)
+  
+  # Activation
+  activation: "relu"  # Activation function (relu, elu, swish)
+
+# Loss Configuration
+loss:
+  # Classification Loss
+  classification:
+    type: "focal"  # focal, categorical_crossentropy
+    alpha: 0.25  # Focal loss alpha (class balance)
+    gamma: 2.0  # Focal loss gamma (focusing parameter)
+    label_smoothing: 0.0  # Label smoothing (0.0 to 0.2)
+  
+  # Regression Loss (RUL)
+  regression:
+    type: "weighted_mae"  # weighted_mae, mse, huber
+    underestimation_penalty: 2.0  # Higher penalty for underestimating RUL
+    overestimation_penalty: 1.0
+  
+  # Multi-task Loss Weighting
+  task_weights:
+    classification: 1.0
+    rul: 0.5  # RUL is secondary task
+  adaptive_weights: false  # Learn task weights during training
+
+# Training Configuration
+train:
+  batch_size: 32
+  epochs: 100
+  validation_split: 0.15
+  
+  # Optimizer
+  optimizer: "adam"
+  learning_rate: 0.001
+  clipnorm: 1.0  # Gradient clipping
+  
+  # Mixed Precision Training
+  mixed_precision: true  # Enable for faster training on GPU
+  
+  # Learning Rate Schedule
+  lr_schedule:
+    type: "step"  # step, exponential, cosine, or null for constant
+    decay_rate: 0.5
+    decay_steps: 10  # Decay every N epochs
+    min_lr: 0.000001
+  
+  # Early Stopping
+  early_stopping:
+    enabled: true
+    monitor: "val_loss"
+    patience: 15
+    min_delta: 0.001
+    restore_best_weights: true
+  
+  # Model Checkpoint
+  checkpoint:
+    enabled: true
+    monitor: "val_loss"
+    save_best_only: true
+    filepath: "experiments/models/cnn_bilstm_v2_best.keras"
+  
+  # Class Balancing
+  class_weight: "auto"  # auto, balanced, or null
+  
+  # Data Augmentation (for training)
+  augmentation:
+    enabled: true
+    jitter_std: 0.01  # Gaussian noise std
+    scaling_range: [0.95, 1.05]  # Random scaling
+    time_warp: false  # Time warping augmentation
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    classification:
+      - "accuracy"
+      - "precision"
+      - "recall"
+      - "f1_score"
+      - "auc"
+      - "confusion_matrix"
+    regression:
+      - "mae"
+      - "rmse"
+      - "r2_score"
+  
+  per_class_metrics: true
+  generate_reports: true
+  report_format: "html"  # html, pdf, or both
+
+# Edge Deployment Configuration
+edge:
+  export_tflite: true
+  quantization:
+    enabled: true
+    type: "full_integer"  # dynamic_range, float16, full_integer
+    representative_samples: 1000  # For calibration
+  
+  target_size_mb: 5  # Target model size
+  target_latency_ms: 100  # Target inference latency
+  
+  pruning:
+    enabled: false
+    target_sparsity: 0.5
+
+# Federated Learning Configuration (optional)
+federated:
+  enabled: false
+  num_clients: 5
+  clients_per_round: 3
+  num_rounds: 50
+  strategy: "fedavg"  # fedavg, fedprox, fedadam
+
+# Hardware Configuration
+hardware:
+  device: "auto"  # auto, cpu, gpu, tpu
+  gpu_memory_growth: true
+  num_workers: 4  # For data loading
+  prefetch_size: 2
+
+# Logging & Monitoring
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  tensorboard: true
+  tensorboard_dir: "experiments/logs"
+  log_frequency: 10  # Log every N batches
+  profile_batch: [100, 110]  # Profile these batches for optimization
+
+# Reproducibility
+reproducibility:
+  deterministic: true
+  seed: 42
+  benchmark_mode: false  # Set to true for faster training (less deterministic)
+

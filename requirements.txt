@@ -15,3 +15,11 @@ protobuf<5
 pyarrow>=22.0.0  # Required for Parquet support in RUL pipeline
 torch>=2.0.0  # Required for multi-task dataloader
 pyyaml>=6.0  # Required for config loading
+tensorflow>=2.15.0  # Deep learning framework
+tensorboard>=2.15.0  # Training visualization
+keras>=3.0.0  # High-level neural networks API
+optuna>=3.6.0  # Hyperparameter optimization
+matplotlib>=3.8.0  # Plotting and visualization
+seaborn>=0.13.0  # Statistical data visualization
+pytest-cov>=4.1.0  # Test coverage reporting
+pytest-benchmark>=4.0.0  # Performance benchmarking
