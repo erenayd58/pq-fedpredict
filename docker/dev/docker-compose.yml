@@ -1,0 +1,209 @@
+version: "3.9"
+
+services:
+  ingestion-validator:
+    build:
+      context: ../../ingestion-validator
+    container_name: ingestion-validator
+    working_dir: /app
+    command: ["python", "-m", "app.main"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      TLS_ENABLED: "false"
+    volumes:
+      - ../../ingestion-validator:/app
+      - ../../src:/app/src
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mlflow
+    networks:
+      - backend
+
+  dummy-publisher:
+    build:
+      context: ../../ingestion-validator
+    container_name: ingestion-dummy-publisher
+    working_dir: /app
+    command: ["python", "app/publisher.py"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      PYTHONPATH: /app
+    volumes:
+      - ../../ingestion-validator:/app
+    depends_on:
+      - ingestion-validator
+    networks:
+      - backend
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.15.0
+    container_name: ingestion-mlflow
+    command: >-
+      mlflow server
+      --backend-store-uri sqlite:///mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow-data:/mlflow/artifacts
+    networks:
+      - backend
+
+  rs485-bridge:
+    build:
+      context: ../../ingestion-validator
+      dockerfile: Dockerfile
+    container_name: ingestion-rs485-bridge
+    working_dir: /app
+    command: ["python", "-m", "adapters.rs485_bridge"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      PYTHONPATH: /app
+      VALIDATOR_URL: http://ingestion-validator:8000/validate
+      SCHEMA_NAME: v1.0.0/sensor_timeseries.schema.json
+      RS485_PORT: /dev/ttyUSB0
+      RS485_BAUD: "115200"
+      POLL_DELAY_SEC: "0.1"
+    depends_on:
+      - ingestion-validator
+    networks:
+      - backend
+
+  fl-server:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: fl-server
+    working_dir: /app
+    command: ["python", "-m", "fl.server"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      MLFLOW_TRACKING_URI: http://ingestion-mlflow:5000
+      MLFLOW_EXPERIMENT: fl_poc
+      ROUNDS: "3"
+      NUM_CLIENTS: "3"
+      N_FEATURES: "20"
+      N_CLASSES: "2"
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ../..:/app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mlflow
+    networks:
+      - backend
+
+  fl-client-1:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: fl-client-1
+    working_dir: /app
+    command: ["python", "-m", "fl.client"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      SERVER_ADDR: fl-server:8080
+      CLIENT_ID: "0"
+      NUM_CLIENTS: "3"
+      DIRICHLET_ALPHA: "0.5"
+      LOCAL_EPOCHS: "1"
+      LR: "0.01"
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ../..:/app
+    depends_on:
+      - fl-server
+    networks:
+      - backend
+
+  fl-client-2:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: fl-client-2
+    working_dir: /app
+    command: ["python", "-m", "fl.client"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      SERVER_ADDR: fl-server:8080
+      CLIENT_ID: "1"
+      NUM_CLIENTS: "3"
+      DIRICHLET_ALPHA: "0.5"
+      LOCAL_EPOCHS: "1"
+      LR: "0.01"
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ../..:/app
+    depends_on:
+      - fl-server
+    networks:
+      - backend
+
+  fl-client-3:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: fl-client-3
+    working_dir: /app
+    command: ["python", "-m", "fl.client"]
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      SERVER_ADDR: fl-server:8080
+      CLIENT_ID: "2"
+      NUM_CLIENTS: "3"
+      DIRICHLET_ALPHA: "0.5"
+      LOCAL_EPOCHS: "1"
+      LR: "0.01"
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ../..:/app
+    depends_on:
+      - fl-server
+    networks:
+      - backend
+
+  metrics-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.metrics
+    container_name: metrics-api
+    command: uvicorn src.api.metrics:app --host 0.0.0.0 --port 8000
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: dev
+      TLS_ENABLED: "false"
+    ports:
+      - "8001:8000"
+    volumes:
+      - ../..:/app
+    networks:
+      - backend
+
+networks:
+  backend: {}
+
+volumes:
+  mlflow-data: {}

@@ -1,0 +1,63 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# MLflow runs and artifacts
+mlruns/
+*.pkl
+*.png
+artifacts/
+
+# Large data files
+*.jsonl
+*.csv
+*.parquet
+data_samples/
+rejects/
+generated.jsonl
+broken.jsonl
+
+# Docker files (don't need to copy these)
+docker-compose.yml
+Dockerfile
+*.dockerfile
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Documentation
+docs/
+*.md
+
+# Config secrets
+*.env
+secrets-template.env
+
+# Output files
+output*.txt
+DosyaListesi.txt
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Test files
+tests/
+*.test
+
+# Other
+structure.txt
+scripts/
+
+

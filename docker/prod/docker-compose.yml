@@ -1,0 +1,126 @@
+version: "3.9"
+
+services:
+  ingestion-validator:
+    build:
+      context: ../..
+      dockerfile: ingestion-validator/Dockerfile
+    container_name: prod-ingestion-validator
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: prod
+      TLS_ENABLED: "false"
+    networks:
+      - backend
+
+  metrics-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile.metrics
+    container_name: prod-metrics-api
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: prod
+      TLS_ENABLED: "false"
+    networks:
+      - backend
+
+  fl-server:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: prod-fl-server
+    env_file:
+      - ../../.env
+    environment:
+      APP_ENV: prod
+    networks:
+      - backend
+
+  fl-client-1:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: prod-fl-client-1
+    env_file:
+      - ../../.env
+    command: python -m fl.client
+    networks:
+      - backend
+
+  fl-client-2:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: prod-fl-client-2
+    env_file:
+      - ../../.env
+    command: python -m fl.client
+    networks:
+      - backend
+
+  fl-client-3:
+    build:
+      context: ../..
+      dockerfile: fl/Dockerfile
+    container_name: prod-fl-client-3
+    env_file:
+      - ../../.env
+    command: python -m fl.client
+    networks:
+      - backend
+
+  ingestion-dummy-publisher:
+    image: dev-dummy-publisher
+    networks:
+      - backend
+
+  ingestion-rs485-bridge:
+    image: dev-rs485-bridge
+    networks:
+      - backend
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    container_name: prod-mlflow
+    env_file:
+      - ../../.env
+    command: >
+      mlflow server
+        --backend-store-uri ${MLFLOW_BACKEND_URI}
+        --default-artifact-root ${MLFLOW_ARTIFACT_ROOT}
+        --host 0.0.0.0
+        --port 5000
+        --serve-artifacts
+        --allow-unauthenticated-requests
+        --cors-allowed-origins=*
+        --allowed-hosts="*"
+    volumes:
+      - mlflow-data:/mlflow
+    networks:
+      - backend
+
+  reverse-proxy:
+    image: nginx:alpine
+    container_name: prod-reverse-proxy
+    depends_on:
+      - ingestion-validator
+      - metrics-api
+      - fl-server
+      - mlflow
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./certs:/etc/nginx/certs:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - backend
+
+networks:
+  backend:
+
+volumes:
+  mlflow-data:

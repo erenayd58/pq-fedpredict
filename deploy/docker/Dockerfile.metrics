@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install runtime dependencies for metrics API (FastAPI + project reqs)
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && \
+    pip install --no-cache-dir fastapi uvicorn[standard]
+
+ENV PYTHONUNBUFFERED=1
+
+# Copy project code into the image
+COPY . /app
+
+# Default command: start the metrics FastAPI app with uvicorn
+CMD ["uvicorn", "src.api.metrics:app", "--host", "0.0.0.0", "--port", "8000"]

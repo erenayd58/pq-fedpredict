@@ -1,12 +1,14 @@
-import sys, os
+import json
+import os
+import sys
+
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
-import io
-import json
-from fastapi.testclient import TestClient
-from app.main import app
+from app.main import app  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
 
 client = TestClient(app)
+
 
 def test_validate_batch_success(tmp_path):
     # 🧩 Geçerli örnek veri
@@ -21,7 +23,7 @@ def test_validate_batch_success(tmp_path):
         "fs_hz": 1000,
         "ts": "2025-10-29T19:00:00Z",
         "seq": 1,
-        "value": 35.2
+        "value": 35.2,
     }
 
     # ❌ Geçersiz örnek (örneğin 'value' eksik)
@@ -38,7 +40,7 @@ def test_validate_batch_success(tmp_path):
     with open(sample_file, "rb") as f:
         response = client.post(
             "/validate_batch?schema=sensor_timeseries.schema.json",
-            files={"file": ("sample.jsonl", f, "application/jsonl")}
+            files={"file": ("sample.jsonl", f, "application/jsonl")},
         )
 
     # 🧠 Yanıtı doğrula

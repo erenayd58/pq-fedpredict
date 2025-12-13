@@ -1,17 +1,24 @@
 repos:
 - repo: https://github.com/psf/black
-  rev: 25.9.0
+  rev: 24.3.0
   hooks:
     - id: black
-      language_version: python3.12
+      language_version: python3.10
 
-- repo: https://github.com/timothycrosley/isort
-  rev: 6.1.0
+- repo: https://github.com/PyCQA/isort
+  rev: 5.12.0
   hooks:
     - id: isort
-      args: ["--profile", "black"]   # <<< ekledik
+      args: ["--profile", "black"]
 
 - repo: https://github.com/PyCQA/flake8
-  rev: 7.3.0
+  rev: 6.1.0
   hooks:
     - id: flake8
+
+- repo: https://github.com/pytest-dev/pytest
+  rev: 7.4.0
+  hooks:
+    - id: pytest
+      additional_dependencies:
+        - pytest

@@ -1,9 +1,12 @@
 import json
-import requests
-from datetime import datetime
 import random
+from datetime import datetime
 
-VALIDATOR_URL = "http://localhost:8000/validate_batch?schema=sensor_timeseries.schema.json"
+import requests
+
+VALIDATOR_URL = (
+    "http://localhost:8000/validate_batch?schema=sensor_timeseries.schema.json"
+)
 
 
 def build_record(value: float, machine_id: str = "DEVICE01") -> dict:
@@ -19,7 +22,7 @@ def build_record(value: float, machine_id: str = "DEVICE01") -> dict:
         "fs_hz": 1000,
         "ts": datetime.utcnow().isoformat() + "Z",
         "seq": 1,
-        "value": value
+        "value": value,
     }
 
 
@@ -33,7 +36,7 @@ def send_to_validator(records):
     with open(payload_file, "rb") as f:
         resp = requests.post(
             VALIDATOR_URL,
-            files={"file": ("opcua_fake_batch.jsonl", f, "application/jsonl")}
+            files={"file": ("opcua_fake_batch.jsonl", f, "application/jsonl")},
         )
     print("Response:", resp.status_code, resp.text)
 

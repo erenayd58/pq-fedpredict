@@ -1,7 +1,10 @@
 # fl/utils/partition_non_iid.py
 import numpy as np
 
-def dirichlet_indices(y: np.ndarray, num_clients: int, alpha: float = 0.5, seed: int = 123):
+
+def dirichlet_indices(
+    y: np.ndarray, num_clients: int, alpha: float = 0.5, seed: int = 123
+):
     rng = np.random.default_rng(seed)
     classes = np.unique(y)
     parts = [np.array([], dtype=int) for _ in range(num_clients)]

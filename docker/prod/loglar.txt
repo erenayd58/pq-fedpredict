@@ -1,0 +1,162 @@
+prod-mlflow       | Registry store URI not provided. Using backend store URI.
+prod-mlflow       | /usr/local/lib/python3.10/site-packages/mlflow/server/handlers.py:259: FutureWarning: The filesystem tracking backend (e.g., './mlruns') will be deprecated in February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance.
+prod-mlflow       |   return FileStore(store_uri, artifact_uri)
+prod-mlflow       | /usr/local/lib/python3.10/site-packages/mlflow/server/handlers.py:288: FutureWarning: The filesystem model registry backend (e.g., './mlruns') will be deprecated in February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance.
+prod-fl-client-3  | 2025-12-08 16:57:25.463188: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-3    | 2025-12-08 16:57:25.535040: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+prod-fl-client-2  | 2025-12-08 16:57:24.877373: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-2    | 2025-12-08 16:57:24.907624: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+prod-fl-client-3    | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+prod-metrics-api  | INFO:     Started server process [1]
+prod-metrics-api    | INFO:     Waiting for application startup.
+prod-fl-server      | 2025-12-08 16:57:24.949523: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-3    | 2025-12-08 16:57:27.066735: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-3    | Traceback (most recent call last):
+prod-reverse-proxy  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+prod-fl-client-1    | 2025-12-08 16:57:24.877192: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-reverse-proxy  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+prod-reverse-proxy  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+prod-reverse-proxy  | 10-listen-on-ipv6-by-default.sh: info: can not modify /etc/nginx/conf.d/default.conf (read-only file system?)
+prod-fl-server      | 2025-12-08 16:57:25.018010: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+prod-fl-server      | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+prod-mlflow         |   return FileStore(store_uri)
+prod-fl-client-1    | 2025-12-08 16:57:24.907500: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+prod-metrics-api    | INFO:     Application startup complete.
+prod-fl-server      | 2025-12-08 16:57:26.621776: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-metrics-api    | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+prod-fl-server      | Traceback (most recent call last):
+prod-fl-client-2    | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+prod-fl-client-2    | 2025-12-08 16:57:26.698900: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-2    | Traceback (most recent call last):
+prod-fl-client-2    |   File "<frozen runpy>", line 198, in _run_module_as_main
+prod-fl-client-2    |   File "<frozen runpy>", line 88, in _run_code
+prod-fl-client-2    |   File "/app/fl/client.py", line 38, in <module>
+prod-fl-client-2    |     RUN_ID = _mlflow_init()
+prod-fl-client-2    |              ^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/app/fl/client.py", line 32, in _mlflow_init
+prod-fl-client-2    |     mlflow.set_experiment(os.getenv("MLFLOW_EXPERIMENT", "fl_poc"))
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 183, in set_experiment
+prod-fl-client-2    |     experiment = client.get_experiment_by_name(experiment_name)
+prod-fl-client-2    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 261, in get_experiment_by_name
+prod-fl-client-2    |     return self.store.get_experiment_by_name(name)
+prod-fl-client-2    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 756, in get_experiment_by_name
+prod-fl-client-2    |     response_proto = self._call_endpoint(GetExperimentByName, req_body)
+prod-fl-client-2    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 133, in _call_endpoint
+prod-mlflow         | [MLflow] Security middleware enabled with default settings (localhost-only). To allow connections from other hosts, use --host 0.0.0.0 and configure --allowed-hosts and --cors-allowed-origins.
+prod-mlflow         | INFO:     Uvicorn running on http://0.0.0.0:5000 (Press CTRL+C to quit)
+prod-mlflow         | INFO:     Started parent process [39]
+prod-mlflow         | INFO:     Started server process [42]
+prod-mlflow         | INFO:     Waiting for application startup.
+prod-mlflow         | INFO:     Application startup complete.
+prod-mlflow         | INFO:     Started server process [41]
+prod-mlflow         | INFO:     Waiting for application startup.
+prod-mlflow         | INFO:     Application startup complete.
+prod-mlflow         | INFO:     Started server process [43]
+prod-mlflow         | INFO:     Waiting for application startup.
+prod-mlflow         | INFO:     Application startup complete.
+prod-mlflow         | INFO:     Started server process [44]
+prod-mlflow         | INFO:     Waiting for application startup.
+prod-mlflow         | INFO:     Application startup complete.
+prod-mlflow         | 2025/12/08 16:57:30 WARNING mlflow.server.fastapi_security: Rejected request with invalid Host header: mlflow:5000
+prod-mlflow         | 2025/12/08 16:57:30 WARNING mlflow.server.fastapi_security: Rejected request with invalid Host header: mlflow:5000
+prod-mlflow         | INFO:     172.18.0.9:49756 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=fl_poc HTTP/1.1" 403 Forbidden
+prod-mlflow         | INFO:     172.18.0.5:35112 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=fl_poc HTTP/1.1" 403 Forbidden
+prod-mlflow         | 2025/12/08 16:57:30 WARNING mlflow.server.fastapi_security: Rejected request with invalid Host header: mlflow:5000
+prod-mlflow         | INFO:     172.18.0.3:42868 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=fl_poc HTTP/1.1" 403 Forbidden
+prod-mlflow         | 2025/12/08 16:57:30 WARNING mlflow.server.fastapi_security: Rejected request with invalid Host header: mlflow:5000
+prod-mlflow         | INFO:     172.18.0.2:44902 - "GET /api/2.0/mlflow/experiments/get-by-name?experiment_name=fl_poc HTTP/1.1" 403 Forbidden
+prod-reverse-proxy  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+prod-fl-client-2    |     return call_endpoint(
+prod-fl-client-2    |            ^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 553, in call_endpoint
+prod-fl-client-2    |     response = verify_rest_response(response, endpoint)
+prod-fl-client-2    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-2    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 314, in verify_rest_response
+prod-fl-client-2    |     raise MlflowException(
+prod-fl-client-2    | mlflow.exceptions.MlflowException: API request to endpoint /api/2.0/mlflow/experiments/get-by-name failed with error code 403 != 200. Response body: 'Invalid Host header - possible DNS rebinding attack detected'
+prod-fl-client-3    |   File "<frozen runpy>", line 198, in _run_module_as_main
+prod-fl-client-3    |   File "<frozen runpy>", line 88, in _run_code
+prod-fl-client-3    |   File "/app/fl/client.py", line 38, in <module>
+prod-fl-client-3    |     RUN_ID = _mlflow_init()
+prod-fl-client-3    |              ^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/app/fl/client.py", line 32, in _mlflow_init
+prod-fl-client-3    |     mlflow.set_experiment(os.getenv("MLFLOW_EXPERIMENT", "fl_poc"))
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 183, in set_experiment
+prod-fl-client-1    | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+prod-fl-client-1    | 2025-12-08 16:57:26.621775: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+prod-fl-client-1    | Traceback (most recent call last):
+prod-fl-client-1    |   File "<frozen runpy>", line 198, in _run_module_as_main
+prod-fl-client-1    |   File "<frozen runpy>", line 88, in _run_code
+prod-fl-client-1    |   File "/app/fl/client.py", line 38, in <module>
+prod-fl-client-1    |     RUN_ID = _mlflow_init()
+prod-fl-client-1    |              ^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/app/fl/client.py", line 32, in _mlflow_init
+prod-fl-client-1    |     mlflow.set_experiment(os.getenv("MLFLOW_EXPERIMENT", "fl_poc"))
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 183, in set_experiment
+prod-fl-client-1    |     experiment = client.get_experiment_by_name(experiment_name)
+prod-fl-client-1    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 261, in get_experiment_by_name
+prod-fl-client-1    |     return self.store.get_experiment_by_name(name)
+prod-fl-client-1    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 756, in get_experiment_by_name
+prod-fl-client-1    |     response_proto = self._call_endpoint(GetExperimentByName, req_body)
+prod-fl-client-1    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 133, in _call_endpoint
+prod-fl-client-1    |     return call_endpoint(
+prod-fl-client-1    |            ^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 553, in call_endpoint
+prod-fl-client-1    |     response = verify_rest_response(response, endpoint)
+prod-fl-client-3    |     experiment = client.get_experiment_by_name(experiment_name)
+prod-fl-client-3    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 261, in get_experiment_by_name
+prod-fl-client-3    |     return self.store.get_experiment_by_name(name)
+prod-fl-client-3    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 756, in get_experiment_by_name
+prod-fl-client-3    |     response_proto = self._call_endpoint(GetExperimentByName, req_body)
+prod-fl-client-3    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 133, in _call_endpoint
+prod-fl-client-3    |     return call_endpoint(
+prod-fl-client-3    |            ^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 553, in call_endpoint
+prod-fl-client-3    |     response = verify_rest_response(response, endpoint)
+prod-fl-client-3    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-3    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 314, in verify_rest_response
+prod-fl-client-3    |     raise MlflowException(
+prod-fl-client-3    | mlflow.exceptions.MlflowException: API request to endpoint /api/2.0/mlflow/experiments/get-by-name failed with error code 403 != 200. Response body: 'Invalid Host header - possible DNS rebinding attack detected'
+prod-fl-client-1    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-client-1    |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 314, in verify_rest_response
+prod-fl-client-1    |     raise MlflowException(
+prod-fl-client-1    | mlflow.exceptions.MlflowException: API request to endpoint /api/2.0/mlflow/experiments/get-by-name failed with error code 403 != 200. Response body: 'Invalid Host header - possible DNS rebinding attack detected'
+prod-fl-server      |   File "<frozen runpy>", line 198, in _run_module_as_main
+prod-fl-server      |   File "<frozen runpy>", line 88, in _run_code
+prod-fl-server      |   File "/app/fl/server.py", line 30, in <module>
+prod-fl-server      |     RUN_ID = _mlflow_init()
+prod-fl-server      |              ^^^^^^^^^^^^^^
+prod-fl-server      |   File "/app/fl/server.py", line 23, in _mlflow_init
+prod-fl-server      |     mlflow.set_experiment(os.getenv("MLFLOW_EXPERIMENT", "fl_poc"))
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/fluent.py", line 183, in set_experiment
+prod-fl-server      |     experiment = client.get_experiment_by_name(experiment_name)
+prod-fl-server      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/tracking/_tracking_service/client.py", line 261, in get_experiment_by_name
+prod-fl-server      |     return self.store.get_experiment_by_name(name)
+prod-fl-server      |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 756, in get_experiment_by_name
+prod-fl-server      |     response_proto = self._call_endpoint(GetExperimentByName, req_body)
+prod-fl-server      |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/store/tracking/rest_store.py", line 133, in _call_endpoint
+prod-fl-server      |     return call_endpoint(
+prod-fl-server      |            ^^^^^^^^^^^^^^
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 553, in call_endpoint
+prod-reverse-proxy  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+prod-reverse-proxy  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+prod-reverse-proxy  | /docker-entrypoint.sh: Configuration complete; ready for start up
+prod-reverse-proxy  | 2025/12/08 16:57:25 [emerg] 1#1: host not found in upstream "prod-ingestion-validator" in /etc/nginx/conf.d/default.conf:13
+prod-reverse-proxy  | nginx: [emerg] host not found in upstream "prod-ingestion-validator" in /etc/nginx/conf.d/default.conf:13
+prod-fl-server      |     response = verify_rest_response(response, endpoint)
+prod-fl-server      |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+prod-fl-server      |   File "/usr/local/lib/python3.11/site-packages/mlflow/utils/rest_utils.py", line 314, in verify_rest_response
+prod-fl-server      |     raise MlflowException(
+prod-fl-server      | mlflow.exceptions.MlflowException: API request to endpoint /api/2.0/mlflow/experiments/get-by-name failed with error code 403 != 200. Response body: 'Invalid Host header - possible DNS rebinding attack detected'

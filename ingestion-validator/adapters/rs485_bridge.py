@@ -1,59 +1,99 @@
-import json
-import struct
+import logging
+import os
+import random
+import time
+from datetime import datetime
+from typing import Any, Dict
+
 import requests
 
-VALIDATOR_URL = "http://localhost:8000/validate_batch?schema=sensor_timeseries.schema.json"
+try:
+    import serial
+except ImportError:
+    serial = None
+
+logger = logging.getLogger("rs485_bridge")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s"
+)
+
+VALIDATOR_URL = os.getenv("VALIDATOR_URL", "http://ingestion-validator:8000/validate")
+SCHEMA_NAME = "dc/v1.0.0"
+RS485_PORT = os.getenv("RS485_PORT", "/dev/ttyUSB0")
+RS485_BAUD = int(os.getenv("RS485_BAUD", "115200"))
+POLL_DELAY_SEC = float(os.getenv("POLL_DELAY_SEC", "0.1"))
 
 
-def parse_rs485_frame(frame: bytes) -> dict:
+def parse_raw_line(raw_line: str) -> Dict[str, Any]:
     """
-    Basit RS-485 çerçevesini çözer.
-    Frame formatı: [HEADER:2 B] [ID:1 B] [VALUE:4 B float] [CRC:1 B]
+    Ham RS485 satırını alır ve *gerçek Data Contract* formatına dönüştürür.
+    Tarık gerçek formatı verdiğinde bu fonksiyon güncellenecek.
     """
-    header = frame[:2].decode()
-    device_id = frame[2]
-    value = struct.unpack("<f", frame[3:7])[0]
-    crc = frame[7]
-    calc_crc = sum(frame[:-1]) % 256
-    if crc != calc_crc:
-        raise ValueError("CRC mismatch")
+    parts = raw_line.strip().split(";")
 
-    return {
+    # Dummy parse – Tarık’ın formatı gelene kadar
+    _ = parts[0]  # raw timestamp – ileride gerçek ts alanına bağlanabilir
+    machine_id_mask = parts[1]
+    raw_value = float(parts[3]) if len(parts) > 3 else 0.0
+
+    # DC/v1.0.0 uyumlu sample üret
+    dc_sample = {
         "schema_ver": "dc/v1.0.0",
         "record_type": "sensor_timeseries",
-        "site_id": "SITE01",
-        "machine_id_mask": f"DEVICE{device_id}",
-        "subsystem": "spindle",
+        "site_id": "YTU01",
+        "machine_id_mask": machine_id_mask,
+        "subsystem": "axisX",
         "sensor_type": "temp",
-        "unit": "C",
-        "fs_hz": 1000,
-        "ts": "2025-10-29T21:00:00Z",
-        "seq": 1,
-        "value": round(value, 2)
+        "unit": "°C",
+        "fs_hz": 1,
+        "ts": datetime.utcnow().isoformat() + "Z",
+        "seq": random.randint(1, 999999),
+        "value": raw_value,
+    }
+
+    return dc_sample
+
+
+def build_payload(sample: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "schema": "v1.0.0/sensor_timeseries.schema.json",
+        "data": [sample],
     }
 
 
-def send_to_validator(records):
-    """JSON kayıt listesini validator’a gönderir."""
-    payload_file = "temp_batch.jsonl"
-    with open(payload_file, "w", encoding="utf-8") as f:
-        for rec in records:
-            f.write(json.dumps(rec) + "\n")
+def send_to_validator(payload: Dict[str, Any]) -> Dict[str, Any]:
+    resp = requests.post(VALIDATOR_URL, json=payload, timeout=5)
+    resp.raise_for_status()
+    return resp.json()
 
-    with open(payload_file, "rb") as f:
-        resp = requests.post(VALIDATOR_URL, files={"file": ("batch.jsonl", f, "application/jsonl")})
-    print("Response:", resp.status_code, resp.text)
+
+def main():
+    logger.info("RS-485 bridge starting...")
+    logger.info("Validator URL: %s", VALIDATOR_URL)
+
+    ser = None  # Gerçek RS485 daha sonra
+
+    while True:
+        try:
+            if ser is None:
+                raw = "2025-11-25T11:00:00;MACHINE01;123;35.7"
+                time.sleep(POLL_DELAY_SEC)
+            else:
+                raw = ser.readline().decode(errors="ignore")
+                if not raw.strip():
+                    time.sleep(POLL_DELAY_SEC)
+                    continue
+
+            sample = parse_raw_line(raw)
+            payload = build_payload(sample)
+
+            result = send_to_validator(payload)
+            logger.info("Validator response: %s", result)
+
+        except Exception as e:
+            logger.error("Hata: %s", e)
+            time.sleep(0.3)
 
 
 if __name__ == "__main__":
-    # 🔧 örnek frame oluştur (header = 'ST', id = 1, value = 32.5)
-    header = b"ST"
-    device_id = bytes([1])
-    value = struct.pack("<f", 32.5)
-    temp_frame = header + device_id + value
-    crc = bytes([sum(temp_frame) % 256])
-    frame = temp_frame + crc
-
-    record = parse_rs485_frame(frame)
-    print("Parsed frame:", record)
-    send_to_validator([record])
+    main()

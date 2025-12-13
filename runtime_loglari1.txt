@@ -1,0 +1,596 @@
+ingestion-validator     | /app/app/main.py:34: UserWarning: Field name "schema" in "ValidateRequest" shadows an attribute in parent "BaseModel"
+ingestion-validator     |   class ValidateRequest(BaseModel):
+ingestion-validator     | /app/app/main.py:34: UserWarning: Field name "schema" in "ValidateRequest" shadows an attribute in parent "BaseModel"
+ingestion-mlflow        | 2025/12/08 13:32:32 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+ingestion-mlflow        | 2025/12/08 13:32:32 INFO mlflow.store.db.utils: Updating database tables
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+fl-client-2             | 2025-12-08 13:32:32.138876: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-2             | 2025-12-08 13:32:32.175658: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-client-2             | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-client-2             | 2025-12-08 13:32:33.352781: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-2             | 2025/12/08 13:32:36 INFO mlflow.tracking.fluent: Experiment with name 'fl_poc' does not exist. Creating a new experiment.
+fl-client-2             | WARNING flwr 2025-12-08 13:32:36,530 | logger.py:118 | 
+fl-server               | 2025-12-08 13:32:31.796834: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-server               | 2025-12-08 13:32:31.850444: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-server               | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-server               | 2025-12-08 13:32:33.352781: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-server               | 2025/12/08 13:32:36 INFO mlflow.tracking.fluent: Experiment with name 'fl_poc' does not exist. Creating a new experiment.
+fl-server               | INFO flwr 2025-12-08 13:32:36,554 | app.py:163 | Starting Flower server, config: ServerConfig(num_rounds=3, round_timeout=None)
+fl-server               | INFO flwr 2025-12-08 13:32:36,560 | app.py:176 | Flower ECE: gRPC server running (3 rounds), SSL is disabled
+fl-server               | INFO flwr 2025-12-08 13:32:36,560 | server.py:89 | Initializing global parameters
+fl-server               | INFO flwr 2025-12-08 13:32:36,560 | server.py:276 | Requesting initial parameters from one random client
+fl-client-1             | 2025-12-08 13:32:32.103881: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+metrics-api             | INFO:     Started server process [1]
+metrics-api             | INFO:     Waiting for application startup.
+metrics-api             | INFO:     Application startup complete.
+metrics-api             | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+metrics-api             | INFO:     172.18.0.4:48340 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48342 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48354 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48370 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48382 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48386 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48388 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48404 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48418 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48432 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48444 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48452 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48458 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48468 - "POST /update_drift_state HTTP/1.1" 200 OK
+ingestion-validator     |   class ValidateRequest(BaseModel):
+fl-client-2             |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+ingestion-validator     | INFO:     Started server process [1]
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+ingestion-mlflow        | INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+ingestion-mlflow        | INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+ingestion-mlflow        | INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+metrics-api             | INFO:     172.18.0.4:48472 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48476 - "POST /update_drift_state HTTP/1.1" 200 OK
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+fl-client-1             | 2025-12-08 13:32:32.131935: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-client-1             | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-client-1             | 2025-12-08 13:32:33.352781: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-1             | 2025/12/08 13:32:36 INFO mlflow.tracking.fluent: Experiment with name 'fl_poc' does not exist. Creating a new experiment.
+fl-client-1             | WARNING flwr 2025-12-08 13:32:36,546 | logger.py:118 | 
+fl-client-1             |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+fl-client-1             | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+fl-client-1             | 	flwr.client.start_client(
+fl-client-1             | 		server_address='<IP>:<PORT>',
+fl-client-1             | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+fl-client-1             | 	)
+fl-client-2             | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+fl-client-2             | 	flwr.client.start_client(
+fl-client-2             | 		server_address='<IP>:<PORT>',
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [38] [INFO] Starting gunicorn 22.0.0
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [38] [INFO] Listening at: http://0.0.0.0:5000 (38)
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [38] [INFO] Using worker: sync
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [39] [INFO] Booting worker with pid: 39
+ingestion-validator     | INFO:     Waiting for application startup.
+ingestion-validator     | INFO:     Application startup complete.
+ingestion-validator     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+ingestion-validator     | INFO:     172.18.0.7:46874 - "POST /validate HTTP/1.1" 200 OK
+fl-client-3             | 2025-12-08 13:32:32.114549: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-2             | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+metrics-api             | INFO:     172.18.0.4:48488 - "POST /update_drift_state HTTP/1.1" 200 OK
+fl-client-2             | 	)
+metrics-api             | INFO:     172.18.0.4:48498 - "POST /update_drift_state HTTP/1.1" 200 OK
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [40] [INFO] Booting worker with pid: 40
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [41] [INFO] Booting worker with pid: 41
+ingestion-mlflow        | [2025-12-08 13:32:33 +0000] [42] [INFO] Booting worker with pid: 42
+fl-client-1             | 	Using `start_numpy_client()` is deprecated.
+fl-client-1             | 
+fl-client-1             |         This is a deprecated feature. It will be removed
+fl-client-1             |         entirely in future versions of Flower.
+fl-client-1             |         
+fl-client-1             | INFO flwr 2025-12-08 13:32:36,550 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-1             | DEBUG flwr 2025-12-08 13:32:36,551 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-1             | DEBUG flwr 2025-12-08 13:32:36,552 | connection.py:55 | ChannelConnectivity.CONNECTING
+fl-client-1             | DEBUG flwr 2025-12-08 13:32:36,552 | connection.py:220 | gRPC channel closed
+fl-client-1             | Traceback (most recent call last):
+fl-client-1             |   File "<frozen runpy>", line 198, in _run_module_as_main
+fl-client-1             |   File "<frozen runpy>", line 88, in _run_code
+fl-client-1             |   File "/app/fl/client.py", line 124, in <module>
+fl-client-1             |     main()
+fl-client-1             |   File "/app/fl/client.py", line 120, in main
+fl-client-1             |     fl.client.start_numpy_client(server_address=server_addr, client=TorchClient())
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 500, in start_numpy_client
+fl-client-1             |     start_client(
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 248, in start_client
+fl-client-1             |     _start_client_internal(
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 361, in _start_client_internal
+fl-client-1             |     message = receive()
+fl-client-1             |               ^^^^^^^^^
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/grpc_client/connection.py", line 132, in receive
+fl-client-1             |     proto = next(server_message_iterator)
+fl-client-1             |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 538, in __next__
+fl-client-1             |     return self._next()
+fl-client-1             |            ^^^^^^^^^^^^
+fl-client-1             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 945, in _next
+fl-client-1             |     raise self
+fl-client-1             | grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+fl-client-1             | 	status = StatusCode.UNAVAILABLE
+fl-client-1             | 	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"
+fl-client-1             | 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"}"
+fl-client-1             | >
+fl-client-1             | 🏃 View run fl_client_0 at: http://mlflow:5000/#/experiments/0/runs/f697cb7ea536491684c1ec8d086b4045
+fl-client-1             | 🧪 View experiment at: http://mlflow:5000/#/experiments/0
+fl-client-3             | 2025-12-08 13:32:32.146128: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-client-3             | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-client-3             | 2025-12-08 13:32:33.352780: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-3             | 2025/12/08 13:32:36 INFO mlflow.tracking.fluent: Experiment with name 'fl_poc' does not exist. Creating a new experiment.
+fl-client-3             | WARNING flwr 2025-12-08 13:32:36,509 | logger.py:118 | 
+ingestion-validator     | INFO:     172.18.0.7:46888 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46900 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46904 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46906 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46918 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46934 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46950 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46964 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46978 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46986 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46988 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46998 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47006 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47018 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47032 - "POST /validate HTTP/1.1" 200 OK
+fl-client-2             | 	Using `start_numpy_client()` is deprecated.
+fl-client-2             | 
+fl-client-2             |         This is a deprecated feature. It will be removed
+fl-client-2             |         entirely in future versions of Flower.
+ingestion-rs485-bridge  | 2025-12-08 13:32:31,612 [INFO] RS-485 bridge starting...
+ingestion-rs485-bridge  | 2025-12-08 13:32:31,612 [INFO] Validator URL: http://ingestion-validator:8000/validate
+ingestion-validator     | INFO:     172.18.0.7:47044 - "POST /validate HTTP/1.1" 200 OK
+fl-client-3             |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+ingestion-validator     | INFO:     172.18.0.7:47060 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47066 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47078 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47088 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47104 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47112 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47124 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47132 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47144 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47152 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47168 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47170 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47186 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47202 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47204 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47206 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47218 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47234 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47250 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47264 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47272 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47284 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47298 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:43654 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47308 - "POST /validate HTTP/1.1" 200 OK
+fl-client-2             |         
+fl-client-2             | INFO flwr 2025-12-08 13:32:36,534 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-2             | DEBUG flwr 2025-12-08 13:32:36,535 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-2             | DEBUG flwr 2025-12-08 13:32:36,535 | connection.py:55 | ChannelConnectivity.CONNECTING
+fl-client-2             | DEBUG flwr 2025-12-08 13:32:36,535 | connection.py:220 | gRPC channel closed
+fl-client-2             | Traceback (most recent call last):
+fl-client-2             |   File "<frozen runpy>", line 198, in _run_module_as_main
+fl-client-2             |   File "<frozen runpy>", line 88, in _run_code
+fl-client-2             |   File "/app/fl/client.py", line 124, in <module>
+fl-client-2             |     main()
+fl-client-2             |   File "/app/fl/client.py", line 120, in main
+fl-client-2             |     fl.client.start_numpy_client(server_address=server_addr, client=TorchClient())
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 500, in start_numpy_client
+fl-client-2             |     start_client(
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 248, in start_client
+fl-client-2             |     _start_client_internal(
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 361, in _start_client_internal
+fl-client-2             |     message = receive()
+fl-client-2             |               ^^^^^^^^^
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/grpc_client/connection.py", line 132, in receive
+fl-client-2             |     proto = next(server_message_iterator)
+fl-client-2             |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 538, in __next__
+fl-client-2             |     return self._next()
+ingestion-rs485-bridge  | 2025-12-08 13:32:31,717 [ERROR] Hata: HTTPConnectionPool(host='ingestion-validator', port=8000): Max retries exceeded with url: /validate (Caused by NewConnectionError("HTTPConnection(host='ingestion-validator', port=8000): Failed to establish a new connection: [Errno 111] Connection refused"))
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,118 [ERROR] Hata: HTTPConnectionPool(host='ingestion-validator', port=8000): Max retries exceeded with url: /validate (Caused by NewConnectionError("HTTPConnection(host='ingestion-validator', port=8000): Failed to establish a new connection: [Errno 111] Connection refused"))
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,554 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,657 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,760 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,863 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:32,966 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,069 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,172 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,276 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,379 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,483 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,586 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,690 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,795 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:33,898 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,002 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,105 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,209 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,311 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,414 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,517 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,619 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,722 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,825 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-2             |            ^^^^^^^^^^^^
+metrics-api             | INFO:     172.18.0.4:48500 - "POST /update_drift_state HTTP/1.1" 200 OK
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 962, in _next
+fl-client-2             |     raise self
+fl-client-2             | grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+fl-client-2             | 	status = StatusCode.UNAVAILABLE
+fl-client-2             | 	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"
+fl-client-2             | 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)", grpc_status:14}"
+fl-client-2             | >
+fl-client-2             | 🏃 View run fl_client_1 at: http://mlflow:5000/#/experiments/0/runs/555a40bb193945f28eb4bb40e411df50
+fl-client-2             | 🧪 View experiment at: http://mlflow:5000/#/experiments/0
+ingestion-validator     | INFO:     172.18.0.7:47314 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47322 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47336 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47348 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47360 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47370 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47386 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47400 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47402 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47404 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47418 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47422 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47432 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47436 - "POST /validate HTTP/1.1" 200 OK
+fl-client-3             | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+fl-client-3             | 	flwr.client.start_client(
+fl-client-3             | 		server_address='<IP>:<PORT>',
+fl-client-3             | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+fl-client-3             | 	)
+fl-client-3             | 	Using `start_numpy_client()` is deprecated.
+fl-client-3             | 
+fl-client-3             |         This is a deprecated feature. It will be removed
+fl-client-3             |         entirely in future versions of Flower.
+fl-client-3             |         
+fl-client-3             | INFO flwr 2025-12-08 13:32:36,512 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-3             | DEBUG flwr 2025-12-08 13:32:36,513 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-3             | DEBUG flwr 2025-12-08 13:32:36,513 | connection.py:55 | ChannelConnectivity.CONNECTING
+fl-client-3             | DEBUG flwr 2025-12-08 13:32:36,514 | connection.py:55 | ChannelConnectivity.TRANSIENT_FAILURE
+fl-client-3             | DEBUG flwr 2025-12-08 13:32:36,717 | connection.py:220 | gRPC channel closed
+fl-client-3             | Traceback (most recent call last):
+fl-client-3             |   File "<frozen runpy>", line 198, in _run_module_as_main
+fl-client-3             |   File "<frozen runpy>", line 88, in _run_code
+fl-client-3             |   File "/app/fl/client.py", line 124, in <module>
+metrics-api             | INFO:     172.18.0.4:48504 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48520 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48526 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48538 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48554 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48562 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48568 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48576 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48580 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48596 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48612 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48616 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48626 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48636 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48642 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48644 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48654 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48670 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48686 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48698 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48712 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48728 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48734 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48740 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48756 - "POST /update_drift_state HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:32:34,927 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,030 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,133 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,235 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,338 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,441 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,544 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,647 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,750 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,853 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:35,955 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,058 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,160 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,263 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,366 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,468 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,570 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,678 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,786 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,889 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-3             |     main()
+metrics-api             | INFO:     172.18.0.4:48770 - "POST /update_drift_state HTTP/1.1" 200 OK
+fl-client-3             |   File "/app/fl/client.py", line 120, in main
+fl-client-3             |     fl.client.start_numpy_client(server_address=server_addr, client=TorchClient())
+metrics-api             | INFO:     172.18.0.4:48784 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48798 - "POST /update_drift_state HTTP/1.1" 200 OK
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 500, in start_numpy_client
+fl-client-3             |     start_client(
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 248, in start_client
+fl-client-3             |     _start_client_internal(
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 361, in _start_client_internal
+fl-client-3             |     message = receive()
+fl-client-3             |               ^^^^^^^^^
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/grpc_client/connection.py", line 132, in receive
+fl-client-3             |     proto = next(server_message_iterator)
+fl-client-3             |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 538, in __next__
+fl-client-3             |     return self._next()
+fl-client-3             |            ^^^^^^^^^^^^
+fl-client-3             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 962, in _next
+fl-client-3             |     raise self
+fl-client-3             | grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+ingestion-rs485-bridge  | 2025-12-08 13:32:36,992 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,096 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,199 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,302 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,406 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,509 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,612 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,715 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,817 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:37,919 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,028 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,137 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,240 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,347 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,455 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,563 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,671 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,774 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,882 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-3             | 	status = StatusCode.UNAVAILABLE
+fl-client-3             | 	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"
+fl-client-3             | 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"}"
+fl-client-3             | >
+fl-client-3             | 🏃 View run fl_client_2 at: http://mlflow:5000/#/experiments/1/runs/2a14493f5cf4487383898dbce5796ee3
+fl-client-3             | 🧪 View experiment at: http://mlflow:5000/#/experiments/1
+metrics-api             | INFO:     172.18.0.4:48814 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48822 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48838 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48844 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48848 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48860 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48862 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48870 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48886 - "POST /update_drift_state HTTP/1.1" 200 OK
+metrics-api             | INFO:     172.18.0.4:48890 - "POST /update_drift_state HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47442 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47444 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47448 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47464 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:43670 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47478 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47490 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47502 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:32:38,991 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,099 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,207 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,315 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,424 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,532 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,640 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,749 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,857 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:39,965 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,074 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,182 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,290 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,399 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,507 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,616 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,724 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,833 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:40,941 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,049 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,158 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,266 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,374 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,483 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,591 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,700 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,808 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:41,916 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,025 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,134 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,243 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,351 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,459 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,567 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,675 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,783 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:42,892 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,000 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,151 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,266 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,381 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,495 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,606 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,721 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,836 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:43,951 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,065 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,180 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47514 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47524 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,294 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,409 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,523 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,628 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,742 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,856 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:44,970 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,085 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,199 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,313 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,427 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,541 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,654 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,768 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,883 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:45,997 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,111 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,226 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,340 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,455 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,569 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,683 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,797 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:46,912 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,027 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,141 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,256 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,370 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,485 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,600 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,714 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,827 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:47,942 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,055 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,170 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,284 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,388 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,502 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,616 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,730 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,844 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:48,958 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:49,072 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:49,186 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:49,300 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:49,414 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:32:49,528 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47526 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47540 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47556 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47562 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47578 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47590 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47606 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47622 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47630 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47636 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47640 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47644 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46086 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46102 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:41374 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46108 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46120 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46136 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46152 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46154 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46158 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46166 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46176 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46188 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46198 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46208 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46214 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46216 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46218 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46220 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46234 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46246 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46254 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:41378 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46258 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46274 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46284 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46290 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46306 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46312 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46314 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46328 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46340 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46348 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46360 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46364 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46374 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46388 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46400 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46412 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46428 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46434 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:41392 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46448 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46460 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46474 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46490 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46498 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46508 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46524 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46528 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46538 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46544 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46546 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46550 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46558 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46564 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46570 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46582 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46598 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:41396 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46604 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46612 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46622 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46634 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46638 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46640 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46644 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46648 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46664 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46668 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46676 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46680 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46692 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46706 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46714 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46726 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46732 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46740 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:41404 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46754 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46756 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46764 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46770 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46780 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46782 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46798 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46814 - "POST /validate HTTP/1.1" 200 OK

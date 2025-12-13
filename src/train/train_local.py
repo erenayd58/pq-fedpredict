@@ -2,7 +2,8 @@
 
 import mlflow
 
-from src.data.pipeline import make_dummy, scale_train_test, split_time, to_windows
+from src.data.pipeline import (make_dummy, scale_train_test, split_time,
+                               to_windows)
 from src.models.cnn_bilstm import build_model
 from src.utils.config_loader import ensure_mlflow, load_cfg, set_seed
 
@@ -25,6 +26,8 @@ def main():
     )
 
     with mlflow.start_run(run_name="cnn-bilstm-sanity"):
+        mlflow.set_tag("schema_ver", "v1.0.0")
+        mlflow.set_tag("dataset_tag", cfg.data.get("source", "local_train"))
         mlflow.log_params(
             {
                 "win": cfg.data["window_size"],

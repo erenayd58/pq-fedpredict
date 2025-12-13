@@ -3,19 +3,18 @@
 # + MLflow: parametre/metrik/model/artifact loglama
 
 import argparse
-import os
-import numpy as np
+
+import matplotlib.pyplot as plt
 import mlflow
 import mlflow.sklearn
+import numpy as np
 from mlflow.models import infer_signature
-from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (
-    accuracy_score, precision_score, recall_score, f1_score, roc_auc_score,
-    classification_report, ConfusionMatrixDisplay, confusion_matrix
-)
+from sklearn.metrics import (ConfusionMatrixDisplay, accuracy_score,
+                             classification_report, confusion_matrix, f1_score,
+                             precision_score, recall_score, roc_auc_score)
 from sklearn.model_selection import StratifiedShuffleSplit
-import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
 
 # ---------- MLflow bağlantısı ----------
 mlflow.set_tracking_uri("http://localhost:5000")
@@ -24,11 +23,13 @@ mlflow.set_tracking_uri("http://localhost:5000")
 # ---------- Veri üretimi ----------
 def make_dummy(n_samples=20000, anomaly_ratio=0.05, fs=12800, log_mlflow=True):
     """
-    anomaly_raito: verilerin yüzde kaçının arızalı olacağını belirler.
+    anomaly_ratio: verilerin yüzde kaçının arızalı olacağını belirler.
     fs: saniyede kaç örnek alındığını belirler.
     """
     t = np.arange(n_samples) / fs
-    x = 0.2 * np.random.randn(n_samples) + 0.8 * np.sin(2 * np.pi * 200 * t)  # temel sinyal
+    x = 0.2 * np.random.randn(n_samples) + 0.8 * np.sin(
+        2 * np.pi * 200 * t
+    )  # temel sinyal
     idx = np.random.rand(n_samples) < anomaly_ratio  # anomali indeksleri
     # anomali segmenti: yüksek frekans + ekstra gürültü
     x[idx] += 2.5 * np.sin(2 * np.pi * 800 * t[idx]) + 0.8 * np.random.randn(idx.sum())
@@ -41,9 +42,15 @@ def make_dummy(n_samples=20000, anomaly_ratio=0.05, fs=12800, log_mlflow=True):
 def to_windows(x, y, win=512, stride=1024, thr=0.05):
     """
     Sürekli sinyali pencerelere böler.
-    win: Pencere boyutu: sinyal bu uzunlukta parçalara ayrılır (örnek sayısı)
-    stride: Kayma miktarı: bir sonraki pencere önceki pencereden ne kadar ileriden başlar
-    thr: Eşik oranı: bir pencerenin %20’si anomaliyse o pencere "1" (arıza) sayılır
+
+    win:
+        Pencere boyutu: sinyal bu uzunlukta parçalara ayrılır (örnek sayısı).
+    stride:
+        Kayma miktarı: bir sonraki pencere önceki pencereden ne kadar
+        ileriden başlar.
+    thr:
+        Eşik oranı: bir pencerenin belirli bir oranı anomaliyse pencere
+        "1" (arıza) sayılır.
 
     Label kuralı:
       - thr=None ise: pencerede en az bir anomali varsa 1, yoksa 0
@@ -51,13 +58,23 @@ def to_windows(x, y, win=512, stride=1024, thr=0.05):
     """
     Xw, Yw = [], []
     for s in range(0, len(x) - win + 1, stride):
-        Xw.append(x[s:s + win])
+        Xw.append(x[s : s + win])
         if thr is None:
-            lab = 1 if y[s:s + win].max() > 0 else 0
+            lab = 1 if y[s : s + win].max() > 0 else 0
         else:
-            lab = 1 if (y[s:s + win].mean() >= thr) else 0
+            lab = 1 if (y[s : s + win].mean() >= thr) else 0
         Yw.append(lab)
     return np.stack(Xw), np.array(Yw).astype(int)
+
+
+# ---------- Time-based split (zaman bazlı bölme) ----------
+def split_time(X, Y, ratio=0.8):
+    """
+    Zaman bazlı train/test bölmesi yapar (ilk %ratio train, geri kalan test).
+    """
+    n = len(X)
+    split_idx = int(n * ratio)
+    return (X[:split_idx], Y[:split_idx]), (X[split_idx:], Y[split_idx:])
 
 
 # ---------- Stratified split (dengeli bölme) ----------
@@ -65,8 +82,10 @@ def split_stratified(X, Y, ratio=0.8, random_state=42):
     """
     Sınıf dağılımını koruyarak train/test bölmesi yapar.
     """
-    sss = StratifiedShuffleSplit(n_splits=1, train_size=ratio, random_state=random_state)
-    (tr_idx, te_idx), = sss.split(np.zeros(len(Y)), Y)
+    sss = StratifiedShuffleSplit(
+        n_splits=1, train_size=ratio, random_state=random_state
+    )
+    ((tr_idx, te_idx),) = sss.split(np.zeros(len(Y)), Y)
     return (X[tr_idx], Y[tr_idx]), (X[te_idx], Y[te_idx])
 
 
@@ -83,7 +102,9 @@ def scale_train_test(Xtr, Xte, method="standard"):
 # ---------- Yardımcı: confusion matrix'i kaydet ----------
 def save_confusion_matrix(y_true, y_pred, out_path="confusion_matrix.png"):
     cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
-    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=["normal (0)", "anomali (1)"])
+    disp = ConfusionMatrixDisplay(
+        confusion_matrix=cm, display_labels=["normal (0)", "anomali (1)"]
+    )
     plt.figure()
     disp.plot(values_format="d")
     plt.title("Confusion Matrix")
@@ -99,7 +120,7 @@ def run_pipeline(
     fs=12800,
     win=1024,
     stride=512,
-    thr=None,           # örn. 0.2 dersen pencerenin %20'si anomali ise 1 olur
+    thr=None,  # örn. 0.2 dersen pencerenin belli oranı anomali ise 1 olur
     train_ratio=0.8,
     random_state=42,
     experiment_name="pq-fedpredict_demo",
@@ -135,7 +156,9 @@ def run_pipeline(
         mlflow.log_metric("label1_windows", n1)
 
         # 3) Stratified split
-        (Xtr, Ytr), (Xte, Yte) = split_stratified(X, Y, ratio=train_ratio, random_state=random_state)
+        (Xtr, Ytr), (Xte, Yte) = split_stratified(
+            X, Y, ratio=train_ratio, random_state=random_state
+        )
 
         print("Ytr sınıf dağılımı:", np.bincount(Ytr))
         print("Yte sınıf dağılımı:", np.bincount(Yte))
@@ -144,7 +167,8 @@ def run_pipeline(
         if len(np.unique(Ytr)) < 2 or len(np.unique(Yte)) < 2:
             mlflow.set_tag("run_status", "failed_single_class")
             raise ValueError(
-                "Train/Test içinde tek sınıf var. Parametreleri değiştir (anomaly_ratio↓, win↓, stride↑) veya thr kullan."
+                "Train/Test içinde tek sınıf var. Parametreleri değiştir "
+                "(anomaly_ratio↓, win↓, stride↑) veya thr kullan."
             )
 
         # 4) Ölçekleme
@@ -155,9 +179,7 @@ def run_pipeline(
         Xte_flat = Xte_s.reshape(len(Xte_s), -1)
 
         model = LogisticRegression(
-            max_iter=1000,
-            class_weight="balanced",
-            random_state=random_state
+            max_iter=1000, class_weight="balanced", random_state=random_state
         )
         model.fit(Xtr_flat, Ytr)
 
@@ -165,7 +187,7 @@ def run_pipeline(
         y_proba_tr = model.predict_proba(Xtr_flat)  # (n, 2)
         signature = infer_signature(Xtr_flat, y_proba_tr)
         input_example = Xtr_flat[:1]  # örnek bir giriş (1 satır)
-        
+
         # 6) Değerlendirme
         y_pred = model.predict(Xte_flat)
         acc = accuracy_score(Yte, y_pred)
@@ -174,7 +196,8 @@ def run_pipeline(
         f1 = f1_score(Yte, y_pred, zero_division=0)
 
         # ROC-AUC metriği
-        # Modelin sınıflar arasında ayırt etme gücünü ölçer (1.0 = mükemmel, 0.5 = rastgele)
+        # Modelin sınıflar arasında ayırt etme gücünü ölçer
+        # (1.0 = mükemmel, 0.5 = rastgele)
         try:
             y_proba = model.predict_proba(Xte_flat)[:, 1]
             roc_auc = roc_auc_score(Yte, y_proba)
@@ -192,17 +215,19 @@ def run_pipeline(
         cm_path = save_confusion_matrix(Yte, y_pred, out_path="confusion_matrix.png")
         mlflow.log_artifact(cm_path)
 
-        #Modeli dosya olarak kaydet ve MLflow'a yükle
-        import joblib
-        joblib.dump(model, "model.pkl")
-        mlflow.log_artifact("model.pkl")
+        # Modeli MLflow model olarak kaydet (signature + input_example ile)
+        mlflow.sklearn.log_model(
+            sk_model=model,
+            artifact_path="model",
+            signature=signature,
+            input_example=input_example,
+        )
 
-        
         # Konsola özet yaz
         print("== Pipeline Özeti ==")
-        print(f"X shape (all): {X.shape}  |  Y dist (all): {np.bincount(Y)}")
-        print(f"Train shape:   {Xtr.shape} |  Y dist (train): {np.bincount(Ytr)}")
-        print(f"Test  shape:   {Xte.shape} |  Y dist (test):  {np.bincount(Yte)}\n")
+        print("X(all):", X.shape, "| Y(all):", np.bincount(Y))
+        print("Train:", Xtr.shape, "| Ytr:", np.bincount(Ytr))
+        print("Test :", Xte.shape, "| Yte:", np.bincount(Yte), "\n")
 
         print("== Metrikler ==")
         print(f"accuracy:  {acc:.4f}")
@@ -226,7 +251,12 @@ def parse_args():
     p.add_argument("--fs", type=int, default=12800)
     p.add_argument("--win", type=int, default=512)
     p.add_argument("--stride", type=int, default=1024)
-    p.add_argument("--thr", type=float, default=0.05, help="Pencere etiketleme eşiği (örn. 0.2). Varsayılan: None")
+    p.add_argument(
+        "--thr",
+        type=float,
+        default=0.05,
+        help="Pencere etiketleme eşiği (örn. 0.2).",
+    )
     p.add_argument("--train-ratio", type=float, default=0.8)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--experiment-name", type=str, default="pq-fedpredict_demo")

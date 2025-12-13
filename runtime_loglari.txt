@@ -1,0 +1,1091 @@
+fl-server  | 2025-12-08 13:03:58.825961: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ingestion-mlflow  | 2025/12/08 13:03:59 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+ingestion-mlflow  | 2025/12/08 13:03:59 INFO mlflow.store.db.utils: Updating database tables
+metrics-api       | Traceback (most recent call last):
+metrics-api       |   File "/usr/local/bin/uvicorn", line 8, in <module>
+metrics-api       |     sys.exit(main())
+fl-client-1       | 2025-12-08 13:03:59.415940: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+metrics-api       |              ^^^^^^
+fl-client-1       | 2025-12-08 13:03:59.443281: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-client-1       | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-client-1       | 2025-12-08 13:04:00.603673: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-1       | WARNING flwr 2025-12-08 13:04:03,202 | logger.py:118 | 
+fl-client-1       |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+fl-client-1       | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+fl-client-1       | 	flwr.client.start_client(
+fl-client-1       | 		server_address='<IP>:<PORT>',
+fl-client-1       | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+fl-client-1       | 	)
+fl-client-1       | 	Using `start_numpy_client()` is deprecated.
+fl-client-1       | 
+fl-client-1       |         This is a deprecated feature. It will be removed
+fl-client-1       |         entirely in future versions of Flower.
+fl-client-1       |         
+fl-client-2       | 2025-12-08 13:03:59.296574: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+ingestion-validator     | /app/app/main.py:34: UserWarning: Field name "schema" in "ValidateRequest" shadows an attribute in parent "BaseModel"
+ingestion-validator     |   class ValidateRequest(BaseModel):
+fl-client-1             | INFO flwr 2025-12-08 13:04:03,206 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-1             | DEBUG flwr 2025-12-08 13:04:03,207 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-1             | DEBUG flwr 2025-12-08 13:04:03,208 | connection.py:55 | ChannelConnectivity.CONNECTING
+ingestion-rs485-bridge  | 2025-12-08 13:03:58,875 [INFO] RS-485 bridge starting...
+ingestion-rs485-bridge  | 2025-12-08 13:03:58,875 [INFO] Validator URL: http://ingestion-validator:8000/validate
+ingestion-rs485-bridge  | 2025-12-08 13:03:58,977 [ERROR] Hata: HTTPConnectionPool(host='ingestion-validator', port=8000): Max retries exceeded with url: /validate (Caused by NewConnectionError("HTTPConnection(host='ingestion-validator', port=8000): Failed to establish a new connection: [Errno 111] Connection refused"))
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,412 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,516 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,619 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,722 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,825 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-2             | 2025-12-08 13:03:59.323466: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-client-2             | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-client-2             | 2025-12-08 13:04:00.444906: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-2             | WARNING flwr 2025-12-08 13:04:02,974 | logger.py:118 | 
+fl-client-2             |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+fl-client-3             | 2025-12-08 13:03:59.328572: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-3             | 2025-12-08 13:03:59.355444: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+ingestion-validator     | /app/app/main.py:34: UserWarning: Field name "schema" in "ValidateRequest" shadows an attribute in parent "BaseModel"
+fl-client-2             | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+ingestion-rs485-bridge  | 2025-12-08 13:03:59,928 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-2             | 	flwr.client.start_client(
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,031 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-1             | DEBUG flwr 2025-12-08 13:04:03,209 | connection.py:55 | ChannelConnectivity.READY
+fl-client-3             | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+metrics-api       |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1485, in __call__
+metrics-api             |     return self.main(*args, **kwargs)
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1406, in main
+fl-client-2             | 		server_address='<IP>:<PORT>',
+metrics-api             |     rv = self.invoke(ctx)
+fl-client-2             | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+fl-client-3             | 2025-12-08 13:04:00.498317: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-client-3             | WARNING flwr 2025-12-08 13:04:03,214 | logger.py:118 | 
+fl-client-3             |         DEPRECATED FEATURE: flwr.client.start_numpy_client() is deprecated. 
+fl-client-3             | 	Instead, use `flwr.client.start_client()` by ensuring you first call the `.to_client()` method as shown below: 
+fl-client-3             | 	flwr.client.start_client(
+fl-client-3             | 		server_address='<IP>:<PORT>',
+fl-client-3             | 		client=FlowerClient().to_client(), # <-- where FlowerClient is of type flwr.client.NumPyClient object
+fl-client-3             | 	)
+fl-client-3             | 	Using `start_numpy_client()` is deprecated.
+fl-client-3             | 
+metrics-api             |          ^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 1269, in invoke
+metrics-api             |     return ctx.invoke(self.callback, **ctx.params)
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/click/core.py", line 824, in invoke
+fl-client-3             |         This is a deprecated feature. It will be removed
+fl-client-3             |         entirely in future versions of Flower.
+fl-client-3             |         
+fl-client-2             | 	)
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,135 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,239 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,342 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-mlflow  | INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+ingestion-validator     |   class ValidateRequest(BaseModel):
+fl-client-2             | 	Using `start_numpy_client()` is deprecated.
+fl-client-3             | INFO flwr 2025-12-08 13:04:03,218 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-2             | 
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,445 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+metrics-api             |     return callback(*args, **kwargs)
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 423, in main
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+metrics-api             |     run(
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/main.py", line 593, in run
+metrics-api             |     server.run()
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 67, in run
+metrics-api             |     return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/_compat.py", line 30, in asyncio_run
+metrics-api             |     return runner.run(main)
+metrics-api             |            ^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/asyncio/runners.py", line 118, in run
+metrics-api             |     return self._loop.run_until_complete(task)
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,548 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-server         | 2025-12-08 13:03:58.856736: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+fl-server               | To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+fl-server               | 2025-12-08 13:04:00.036344: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+fl-server               | 2025/12/08 13:04:02 INFO mlflow.tracking.fluent: Experiment with name 'fl_poc' does not exist. Creating a new experiment.
+fl-server               | INFO flwr 2025-12-08 13:04:03,146 | app.py:163 | Starting Flower server, config: ServerConfig(num_rounds=3, round_timeout=None)
+fl-server               | INFO flwr 2025-12-08 13:04:03,152 | app.py:176 | Flower ECE: gRPC server running (3 rounds), SSL is disabled
+fl-client-2             |         This is a deprecated feature. It will be removed
+fl-client-2             |         entirely in future versions of Flower.
+fl-client-2             |         
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade  -> 451aebb31d03, add metric step
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 451aebb31d03 -> 90e64c465722, migrate user column to tags
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 90e64c465722 -> 181f10493468, allow nulls for metric values
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 181f10493468 -> df50e92ffc5e, Add Experiment Tags Table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade df50e92ffc5e -> 7ac759974ad8, Update run tags with larger limit
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 7ac759974ad8 -> 89d4b8295536, create latest metrics table
+ingestion-mlflow        | INFO  [89d4b8295536_create_latest_metrics_table_py] Migration complete!
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 89d4b8295536 -> 2b4d017a5e9b, add model registry tables to db
+ingestion-mlflow        | INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Adding registered_models and model_versions tables to database.
+ingestion-mlflow        | INFO  [2b4d017a5e9b_add_model_registry_tables_to_db_py] Migration complete!
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 2b4d017a5e9b -> cfd24bdc0731, Update run status constraint with killed
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade cfd24bdc0731 -> 0a8213491aaa, drop_duplicate_killed_constraint
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 0a8213491aaa -> 728d730b5ebd, add registered model tags table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 728d730b5ebd -> 27a6a02d2cf1, add model version tags table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 27a6a02d2cf1 -> 84291f40a231, add run_link to model_version
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,651 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-3             | DEBUG flwr 2025-12-08 13:04:03,219 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-2             | INFO flwr 2025-12-08 13:04:02,979 | grpc.py:52 | Opened insecure gRPC connection (no certificates were passed)
+fl-client-3             | DEBUG flwr 2025-12-08 13:04:03,219 | connection.py:55 | ChannelConnectivity.CONNECTING
+fl-client-3             | DEBUG flwr 2025-12-08 13:04:03,223 | connection.py:55 | ChannelConnectivity.READY
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 84291f40a231 -> a8c4a736bde6, allow nulls for run_id
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade a8c4a736bde6 -> 39d1c3be5f05, add_is_nan_constraint_for_metrics_tables_if_necessary
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 39d1c3be5f05 -> c48cb773bb87, reset_default_value_for_is_nan_in_metrics_table_for_mysql
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade c48cb773bb87 -> bd07f7e963c5, create index on run_uuid
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade bd07f7e963c5 -> 0c779009ac13, add deleted_time field to runs table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 0c779009ac13 -> cc1f77228345, change param value length to 500
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade cc1f77228345 -> 97727af70f4d, Add creation_time and last_update_time to experiments table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 97727af70f4d -> 3500859a5d39, Add Model Aliases table
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 3500859a5d39 -> 7f2a7d5fae7d, add datasets inputs input_tags tables
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 7f2a7d5fae7d -> 2d6e25af4d3e, increase max param val length from 500 to 8000
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 2d6e25af4d3e -> acf3f17fdcc7, add storage location field to model versions
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,755 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,858 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:00,961 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,068 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,171 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,273 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,376 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,479 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,582 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,685 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,787 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,890 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:01,992 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,095 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,198 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 71, in serve
+fl-server               | INFO flwr 2025-12-08 13:04:03,152 | server.py:89 | Initializing global parameters
+fl-server               | INFO flwr 2025-12-08 13:04:03,152 | server.py:276 | Requesting initial parameters from one random client
+fl-server               | INFO flwr 2025-12-08 13:04:03,211 | server.py:280 | Received initial parameters from one random client
+fl-server               | INFO flwr 2025-12-08 13:04:03,211 | server.py:91 | Evaluating initial parameters
+fl-server               | INFO flwr 2025-12-08 13:04:03,332 | server.py:94 | initial parameters (loss, other metrics): 0.6939571245511373, {'val_acc': 0.525, 'val_f1': 0.47569171899529045, 'val_roc_auc': 0.571211502509785}
+fl-server               | INFO flwr 2025-12-08 13:04:03,332 | server.py:104 | FL starting
+fl-client-2             | DEBUG flwr 2025-12-08 13:04:02,980 | connection.py:55 | ChannelConnectivity.IDLE
+fl-client-2             | DEBUG flwr 2025-12-08 13:04:02,980 | connection.py:55 | ChannelConnectivity.CONNECTING
+fl-client-2             | DEBUG flwr 2025-12-08 13:04:02,981 | connection.py:55 | ChannelConnectivity.TRANSIENT_FAILURE
+fl-client-2             | DEBUG flwr 2025-12-08 13:04:03,183 | connection.py:220 | gRPC channel closed
+fl-client-2             | Traceback (most recent call last):
+fl-client-2             |   File "<frozen runpy>", line 198, in _run_module_as_main
+fl-client-2             |   File "<frozen runpy>", line 88, in _run_code
+fl-client-2             |   File "/app/fl/client.py", line 124, in <module>
+fl-client-2             |     main()
+fl-client-2             |   File "/app/fl/client.py", line 120, in main
+fl-client-2             |     fl.client.start_numpy_client(server_address=server_addr, client=TorchClient())
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 500, in start_numpy_client
+fl-client-2             |     start_client(
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 248, in start_client
+fl-client-2             |     _start_client_internal(
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/app.py", line 361, in _start_client_internal
+fl-client-2             |     message = receive()
+fl-client-2             |               ^^^^^^^^^
+metrics-api             |     await self._serve(sockets)
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/server.py", line 78, in _serve
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,300 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,403 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,506 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,609 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,712 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,814 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:02,917 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,019 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,122 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,224 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,326 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,429 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,531 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,634 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,736 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,839 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:03,941 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,047 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,155 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,264 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,372 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,480 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,588 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade acf3f17fdcc7 -> 867495a8f9d4, add trace tables
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 867495a8f9d4 -> 5b0e9adcef9c, add cascade deletion to trace tables foreign keys
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Running upgrade 5b0e9adcef9c -> 4465047574b1, increase max dataset schema size
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+ingestion-mlflow        | INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+ingestion-mlflow        | [2025-12-08 13:03:59 +0000] [38] [INFO] Starting gunicorn 22.0.0
+ingestion-mlflow        | [2025-12-08 13:03:59 +0000] [38] [INFO] Listening at: http://0.0.0.0:5000 (38)
+ingestion-mlflow        | [2025-12-08 13:03:59 +0000] [38] [INFO] Using worker: sync
+ingestion-mlflow        | [2025-12-08 13:03:59 +0000] [39] [INFO] Booting worker with pid: 39
+ingestion-mlflow        | [2025-12-08 13:04:00 +0000] [40] [INFO] Booting worker with pid: 40
+ingestion-mlflow        | [2025-12-08 13:04:00 +0000] [41] [INFO] Booting worker with pid: 41
+ingestion-mlflow        | [2025-12-08 13:04:00 +0000] [42] [INFO] Booting worker with pid: 42
+ingestion-validator     | INFO:     Started server process [1]
+ingestion-validator     | INFO:     Waiting for application startup.
+ingestion-validator     | INFO:     Application startup complete.
+ingestion-validator     | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/flwr/client/grpc_client/connection.py", line 132, in receive
+metrics-api             |     config.load()
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/config.py", line 439, in load
+metrics-api             |     self.loaded_app = import_from_string(self.app)
+metrics-api             |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/importer.py", line 22, in import_from_string
+metrics-api             |     raise exc from None
+metrics-api             |   File "/usr/local/lib/python3.11/site-packages/uvicorn/importer.py", line 19, in import_from_string
+metrics-api             |     module = importlib.import_module(module_str)
+metrics-api             |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "/usr/local/lib/python3.11/importlib/__init__.py", line 126, in import_module
+metrics-api             |     return _bootstrap._gcd_import(name[level:], package, level)
+metrics-api             |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
+metrics-api             |   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
+metrics-api             |   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
+metrics-api             | ModuleNotFoundError: No module named 'api'
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,696 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,804 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:04,912 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,020 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,128 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,236 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+fl-client-2             |     proto = next(server_message_iterator)
+fl-client-2             |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 538, in __next__
+fl-client-2             |     return self._next()
+fl-client-2             |            ^^^^^^^^^^^^
+fl-client-2             |   File "/usr/local/lib/python3.11/site-packages/grpc/_channel.py", line 962, in _next
+fl-client-2             |     raise self
+fl-client-2             | grpc._channel._MultiThreadedRendezvous: <_MultiThreadedRendezvous of RPC that terminated with:
+fl-client-2             | 	status = StatusCode.UNAVAILABLE
+fl-client-2             | 	details = "failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"
+fl-client-2             | 	debug_error_string = "UNKNOWN:Error received from peer  {grpc_status:14, grpc_message:"failed to connect to all addresses; last error: UNKNOWN: ipv4:172.18.0.5:8080: Failed to connect to remote host: connect: Connection refused (111)"}"
+fl-client-2             | >
+fl-client-2             | 🏃 View run fl_client_1 at: http://mlflow:5000/#/experiments/1/runs/a5f7fcc1eb654752ae9073f342bdc8ea
+fl-client-2             | 🧪 View experiment at: http://mlflow:5000/#/experiments/1
+ingestion-validator     | INFO:     172.18.0.7:46192 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46204 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46214 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46224 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46234 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46238 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46254 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46266 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46282 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:46290 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47128 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,344 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,452 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,560 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,668 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,776 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,884 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:05,992 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,099 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,207 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,315 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,422 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,530 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,638 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,747 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,855 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:06,963 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,072 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,180 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,288 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,396 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,504 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,613 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47142 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47144 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47148 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47160 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47170 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47180 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47194 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47204 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47220 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47234 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47238 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47244 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47246 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47256 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47272 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47282 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47286 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47296 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47300 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47306 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47308 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47316 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47318 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47330 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47332 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47348 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47350 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,721 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,829 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:07,931 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,039 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,147 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,255 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,363 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,471 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,580 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,688 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,796 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:08,904 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,012 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,120 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,228 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,336 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,444 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,546 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,649 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,757 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,864 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:09,980 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,094 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,199 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,307 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,421 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47352 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47364 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47378 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47394 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47410 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47424 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:52692 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47428 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47440 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47452 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47460 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47476 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47478 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47486 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47502 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47514 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47528 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47536 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47550 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47554 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47558 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47560 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47566 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47576 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47588 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47592 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:52700 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47602 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47606 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47614 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47618 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47626 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47632 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,531 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,643 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,757 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,871 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:10,983 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,096 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,209 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,320 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,432 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,545 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,657 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,771 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,884 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:11,997 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,110 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,224 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,336 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,449 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,560 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,674 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,785 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:12,897 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,001 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,115 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,227 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,340 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47636 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47646 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47660 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47670 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47678 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47686 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47692 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47702 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47710 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47724 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47732 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47740 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:52704 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47744 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47746 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47750 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47766 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47768 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47776 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47786 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47796 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47802 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,452 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,566 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,679 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,783 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:13,896 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,010 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,123 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,235 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,348 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,462 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,575 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,688 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,800 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:14,914 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,023 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,136 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,249 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,363 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,475 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,588 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,700 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,811 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:15,922 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,035 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:47808 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47810 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47816 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47828 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47838 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47844 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47850 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47856 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47862 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.7:47870 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:52720 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47874 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47876 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47880 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47888 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47902 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41008 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41024 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41036 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41048 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,148 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,261 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,374 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,486 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,603 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,716 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,829 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:16,942 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41058 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41062 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41078 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41092 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41096 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41110 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41112 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41124 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41130 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:57200 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41138 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41152 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41168 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41176 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41180 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,055 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,169 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,282 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,395 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,507 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,622 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,735 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,847 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:17,956 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,070 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,183 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,296 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,409 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,523 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,636 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,749 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,862 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:18,976 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,088 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,200 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,313 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,427 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,539 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,652 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,765 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,879 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:19,992 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,105 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,218 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,331 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,444 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,557 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,670 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,784 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:20,897 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,011 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,123 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,235 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,348 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,461 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,574 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,687 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,800 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:21,913 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41182 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41186 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41188 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41202 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41218 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41234 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41240 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41242 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41256 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41270 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41276 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41292 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41304 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:57204 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41320 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41322 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,026 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41332 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41336 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41352 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41368 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41374 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41382 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,140 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,253 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,366 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,479 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,593 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,706 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,819 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:22,932 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,045 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,159 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,271 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,385 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,499 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,612 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,725 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,838 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:23,952 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,065 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,178 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,291 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,406 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,519 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,632 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,745 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,859 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:24,973 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,086 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,199 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,312 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41394 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41406 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41414 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41430 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41444 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41454 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41462 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41470 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41482 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41492 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:57216 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41502 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,425 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41516 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41522 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41526 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41536 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41546 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,538 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,651 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41556 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,764 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,877 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41572 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41580 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41588 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41590 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41604 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41620 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41636 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41640 - "POST /validate HTTP/1.1" 200 OK
+ingestion-rs485-bridge  | 2025-12-08 13:04:25,984 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,096 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,210 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,323 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,436 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,549 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,663 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,776 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:26,889 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,002 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,116 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,228 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,341 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,454 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,568 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,680 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,793 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:27,905 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,018 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,131 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,244 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,357 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,471 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,583 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,687 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,800 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:28,913 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,026 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,139 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41648 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41650 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:57228 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41660 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41670 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41678 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41686 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41688 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41694 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,251 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,365 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,478 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,591 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,704 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,818 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:29,932 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,044 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,156 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,271 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,384 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,497 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,601 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,715 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,829 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:30,942 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,054 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,168 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,281 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,394 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,502 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,615 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,728 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,841 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:31,954 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,068 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,181 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,294 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,407 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,522 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,635 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,748 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,861 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:32,975 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,088 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,201 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,314 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,427 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,540 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,653 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,765 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,879 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:33,992 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,105 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,218 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,332 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41706 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41712 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41718 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41732 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41742 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41756 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41768 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41778 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41792 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41806 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41808 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41810 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:57240 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41824 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41840 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:41856 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,445 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,558 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,671 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,784 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-rs485-bridge  | 2025-12-08 13:04:34,897 [INFO] Validator response: {'schema': 'v1.0.0/sensor_timeseries.schema.json', 'valid_count': 1, 'invalid_count': 0, 'rejects_file': None}
+ingestion-validator     | INFO:     172.18.0.7:41860 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46694 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46710 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46714 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46726 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46734 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46742 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46750 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46766 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46780 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46796 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46802 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46806 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46814 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46822 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:60400 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46826 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46832 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46844 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46852 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46860 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46864 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46880 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46890 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46906 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46908 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46914 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46922 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46932 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46934 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46950 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46962 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46970 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46974 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:60416 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46976 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:46992 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47006 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47022 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47032 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47048 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47054 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47064 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47072 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47086 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47096 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47104 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47114 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47116 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47120 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47132 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47150 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:60430 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47162 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47172 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47176 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47188 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47206 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47214 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47230 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47236 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47248 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47258 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47274 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47284 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47298 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47302 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47304 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47312 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47324 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47334 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:60442 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47344 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47356 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47360 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47366 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47368 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47372 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47374 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47382 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47386 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47396 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47400 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47412 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47414 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47426 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47430 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47442 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47446 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47454 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:60444 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47468 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47480 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47494 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:47504 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48406 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48416 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48426 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48432 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48444 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48452 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48464 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48474 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48486 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48502 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48506 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48518 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48530 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48532 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:45562 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48542 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48544 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48552 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48560 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48564 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48566 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48576 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48588 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48602 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48610 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48614 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48624 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48630 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48642 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48658 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48670 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48686 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48690 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | INFO:     172.18.0.6:45574 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48696 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48712 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48718 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48722 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48736 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48750 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48756 - "POST /validate HTTP/1.1" 200 OK
+ingestion-validator     | Failed to send drift result to metrics API: HTTPConnectionPool(host='metrics-api', port=8000): Max retries exceeded with url: /update_drift_state (Caused by NameResolutionError("HTTPConnection(host='metrics-api', port=8000): Failed to resolve 'metrics-api' ([Errno -3] Temporary failure in name resolution)"))
+ingestion-validator     | INFO:     172.18.0.7:48760 - "POST /validate HTTP/1.1" 200 OK
