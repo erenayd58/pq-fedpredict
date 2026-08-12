@@ -6,8 +6,9 @@ early stopping, learning rate scheduling, and training monitoring.
 """
 
 import json
+import time
 from pathlib import Path
-from typing import Dict, Optional, Union
+from typing import Dict, List, Optional, Union
 
 import numpy as np
 import tensorflow as tf
@@ -384,6 +385,68 @@ class LearningRateScheduler(keras.callbacks.Callback):
 
         if self.verbose:
             print(f"\nEpoch {epoch + 1}: Learning rate is {lr:.6e}.")
+
+
+class TimeHistory(keras.callbacks.Callback):
+    """
+    Callback to track training time per epoch and batch.
+
+    Records timing information for training epochs and batches,
+    useful for performance monitoring and optimization.
+
+    Attributes:
+        times: List of epoch durations
+        batch_times: List of batch durations (if track_batches=True)
+        total_time: Total training time
+    """
+
+    def __init__(self, track_batches: bool = False):
+        """
+        Initialize TimeHistory callback.
+
+        Args:
+            track_batches: Whether to track individual batch times
+        """
+        super().__init__()
+        self.track_batches = track_batches
+        self.times: List[float] = []
+        self.batch_times: List[float] = []
+        self.total_time: float = 0.0
+        self.epoch_start_time: Optional[float] = None
+        self.batch_start_time: Optional[float] = None
+        self.train_start_time: Optional[float] = None
+
+    def on_train_begin(self, logs: Optional[Dict] = None) -> None:
+        """Record training start time."""
+        self.train_start_time = time.time()
+        self.times = []
+        self.batch_times = []
+
+    def on_train_end(self, logs: Optional[Dict] = None) -> None:
+        """Calculate total training time."""
+        if self.train_start_time:
+            self.total_time = time.time() - self.train_start_time
+
+    def on_epoch_begin(self, epoch: int, logs: Optional[Dict] = None) -> None:
+        """Record epoch start time."""
+        self.epoch_start_time = time.time()
+
+    def on_epoch_end(self, epoch: int, logs: Optional[Dict] = None) -> None:
+        """Calculate and store epoch duration."""
+        if self.epoch_start_time:
+            epoch_time = time.time() - self.epoch_start_time
+            self.times.append(epoch_time)
+
+    def on_batch_begin(self, batch: int, logs: Optional[Dict] = None) -> None:
+        """Record batch start time if tracking batches."""
+        if self.track_batches:
+            self.batch_start_time = time.time()
+
+    def on_batch_end(self, batch: int, logs: Optional[Dict] = None) -> None:
+        """Calculate and store batch duration if tracking batches."""
+        if self.track_batches and self.batch_start_time:
+            batch_time = time.time() - self.batch_start_time
+            self.batch_times.append(batch_time)
 
 
 class MetricsLogger(keras.callbacks.Callback):

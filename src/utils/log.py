@@ -1,7 +1,9 @@
 # src/utils/log.py
 from __future__ import annotations
 
+import logging
 import os
+import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -66,3 +68,37 @@ def log_artifacts(dir_path: str) -> None:
     """Bir klasördeki tüm dosyaları artefact olarak yükler."""
     if os.path.isdir(dir_path):
         mlflow.log_artifacts(dir_path)
+
+
+def get_logger(name: str, level: int = logging.INFO) -> logging.Logger:
+    """
+    Get or create a logger with the given name.
+
+    Args:
+        name: Logger name (typically __name__)
+        level: Logging level (default: INFO)
+
+    Returns:
+        Configured logger instance
+    """
+    logger = logging.getLogger(name)
+
+    # Only configure if not already configured
+    if not logger.handlers:
+        logger.setLevel(level)
+
+        # Console handler
+        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler.setLevel(level)
+
+        # Formatter
+        formatter = logging.Formatter(
+            fmt="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+        )
+        console_handler.setFormatter(formatter)
+
+        logger.addHandler(console_handler)
+        logger.propagate = False
+
+    return logger

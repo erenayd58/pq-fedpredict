@@ -1,0 +1,90 @@
+# Simple Smoke Test Configuration for Phase 1.1 & 1.2
+# Minimal config using TrainingConfig structure
+
+project_name: "pq-fedpredict-v2"
+experiment_name: "smoke-test-faz1"
+seed: 42
+epochs: 10
+mixed_precision: false
+
+# Data Configuration
+data:
+  dataset_path: "experiments/0.2h_dataset"
+  batch_size: 16
+  validation_split: 0.15
+  test_split: 0.15
+  shuffle: true
+  prefetch_size: 1
+  num_workers: 2
+  class_weight: "auto"
+  cache: false
+
+# Optimizer Configuration
+optimizer:
+  name: "adam"
+  learning_rate: 0.001
+  clipnorm: 1.0
+  beta_1: 0.9
+  beta_2: 0.999
+  epsilon: 1.0e-7
+
+# Learning Rate Schedule
+lr_schedule:
+  type: "reduce_on_plateau"
+  monitor: "val_loss"
+  factor: 0.5
+  patience: 3
+  min_lr: 1.0e-6
+
+# Early Stopping
+early_stopping:
+  enabled: true
+  monitor: "val_loss"
+  patience: 5
+  min_delta: 0.001
+  restore_best_weights: true
+
+# Model Checkpoint
+checkpoint:
+  enabled: true
+  filepath: "experiments/models/smoke_test_best.keras"
+  monitor: "val_loss"
+  save_best_only: true
+  save_weights_only: false
+
+# Data Augmentation (disabled for quick test)
+augmentation:
+  enabled: false
+  jitter_std: 0.01
+  jitter_prob: 0.5
+  scaling_range: [0.95, 1.05]
+  scaling_prob: 0.5
+
+# Loss Configuration
+loss:
+  classification_type: "focal"
+  focal_alpha: 0.25
+  focal_gamma: 2.0
+  label_smoothing: 0.0
+  regression_type: "weighted_mae"
+  underestimation_penalty: 2.0
+  overestimation_penalty: 1.0
+  classification_weight: 1.0
+  rul_weight: 0.5
+  adaptive_weights: false
+
+# Logging
+log_dir: "experiments/logs"
+tensorboard: true
+mlflow: true
+mlflow_uri: "experiments/mlruns"
+log_frequency: 5
+
+# Hardware
+device: "auto"
+gpu_memory_growth: true
+
+# Output
+output_dir: "experiments/models"
+save_final_model: true
+
